@@ -1,7 +1,7 @@
 <!-- headless-models:projection -->
 # Model and effort selection
 
-Reviewed 2026-10-25. This dated matrix is maintained by the `headless-models` skill and bundled identically in the four provider headless skills. Refresh current availability and price before a consequential choice. Edit the canonical reference in `headless-models`, not a bundled projection.
+Reviewed 2026-11-09. This dated matrix is maintained by the `headless-models` skill and bundled identically in the four provider headless skills. Refresh current availability and price before a consequential choice. Edit the canonical reference in `headless-models`, not a bundled projection.
 
 ## Select for the requested output
 
@@ -23,7 +23,7 @@ Give one recommendation and, when useful, a lower and higher setup. State the sa
 
 Dated candidates for worker, smart-worker, reviewer and special roles. Use each family's newest catalog-visible model and verify it against the target runtime before use.
 
-| Role | Claude Code alias | Codex catalog 2026-10-29 | Gemini (agy) / Grok |
+| Role | Claude Code alias | Codex catalog 2026-11-09 | Gemini (agy) / Grok |
 | --- | --- | --- | --- |
 | worker | `haiku` (Haiku 5.5) | `gpt-6-luna` | latest model, low effort |
 | smart-worker | `sonnet` (Sonnet 5.5) | `gpt-6.1-terra` | latest model, high effort |
@@ -43,7 +43,7 @@ These are inferences for long-horizon coding from measured models, conditioned o
 - **Strong Gemini candidate:** Gemini 3.8 Flash at high. It is competitive near the top of this coding board. September 15 scoped allow rules demonstrated reads, file creation and fixed command launch at low; the written artifact had an extra newline and nested inference hit provider capacity errors. Full autonomous implementation is not yet proved. Low remains suitable for the tested trivial smoke only, with no DeepSWE low score.
 - **Quality-first comparison:** Astra medium/high/xhigh and Opus 5 high/xhigh/max are close enough that uncertainty, tools and latency matter. Astra medium scored 72.8% in 14.7 minutes; xhigh 74.1% in 18.9 minutes. Opus 5 high scored 72.8% in 19.4 minutes; max 73.6% in 31.9 minutes. This does not establish that max is worth its extra cost on a given task.
 
-API benchmark dollars below are not subscription charges or a request estimate. For actual estimated cost use applicable input, cache, output/reasoning, tool and long-context prices against expected workload quantities. API standard rates reconciled 2026-10-25, USD per million tokens (input / cached input / output); long-context, batch and fast tiers differ:
+API benchmark dollars below are not subscription charges or a request estimate. For actual estimated cost use applicable input, cache, output/reasoning, tool and long-context prices against expected workload quantities. API standard rates reconciled 2026-11-09 (unchanged since 2026-10-25), USD per million tokens (input / cached input / output); long-context, batch and fast tiers differ:
 
 | Model | Rate | Source |
 | --- | --- | --- |
@@ -57,16 +57,16 @@ API benchmark dollars below are not subscription charges or a request estimate. 
 | gpt-6.1-terra | 1 / 0.05 / 5 | same |
 | gpt-5.6-terra | 2 / 0.20 / 12 | same |
 | gpt-6-astra | 10 / 1 / 50 | same |
-| Gemini 3.8 Flash | 0.75 / 0.075 / 3.75, rising to 1.50 / 7.50 on 2027-01-01 | [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) |
-| Gemini 4 Argon | 2 / 0.10 / 10 through 2026-11-30; 4 / 0.20 / 20 from 2026-12-01; implicit caching only | [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) |
+| Gemini 3.8 Flash | 0.75 / 0.075 / 3.75, rising to 1.50 / 7.50 on 2027-01-01 | [Gemini pricing](https://aistudio.google.com/docs/pricing) |
+| Gemini 4 Argon | 2 / 0.10 / 10 through 2026-11-30; 4 / 0.20 / 20 from 2026-12-01; implicit caching only | [Gemini pricing](https://aistudio.google.com/docs/pricing) |
 | Grok 4.7 and 4.6 (<200k prompt) | 2 / 0.50 / 6 | [xAI models](https://docs.x.ai/docs/models) |
 
 Reconciliation uses primary exact-model pages and full pricing tables, not search snippets or a model's answer. OpenAI's [Markdown pricing tables](https://developers.openai.com/api/docs/pricing.md) expose context and processing tiers omitted by the abbreviated rendered page. GPT-6 Sol and GPT-5.6 Terra rates are confirmed by their exact-model pages. These are API list rates, not CLI subscription charges.
 
 - **OpenAI:** standard short context is through 272K input tokens. Above that, input/cache/write rates double and output is 1.5x for the full request. Cache writes are 1.25x input for 30 minutes and 2.5x for 12 hours. Batch/Flex are 0.5x; Fast is 2x. Astra and 6.1 Sol Ultrafast are 6x. Eligible regional/FedRAMP endpoints add 10%. GPT-5.6 Sol standard is 4 / 0.40 / 20; GPT-5.6 Luna is 0.20 / 0.02 / 1.20. Benchmark-era prices are not current workload quotes.
-- **Anthropic:** the main table confirms all four listed models. Five-minute cache writes are 1.25x input; one-hour writes are 2x. Haiku 5.5 above 100K input is 0.50 / 0.05 / 2.50. Partner clouds and service tiers have separate billing rules.
+- **Anthropic:** the main table confirms all four listed models. Five-minute cache writes are 1.25x input; one-hour writes are 2x. Haiku 5.5 above 100K input is 0.50 / 0.05 / 2.50. US-only `inference_geo` adds 1.1x. On 2026-11-09 the table also lists Claude Mythos 5.1 and Mythos 5 (limited availability, Fable-equivalent rates); they are not in this roster or any local catalog. Partner clouds and service tiers have separate billing rules.
 - **Google:** Argon uses implicit caching only. Flash storage adds $0.50 per million tokens per hour through 2026-12-31, then $1. Grounding has separate per-query charges and allowances. Introductory-price expiry dates remain explicit above.
-- **xAI:** the [Grok 4.7 model page](https://docs.x.ai/developers/models/grok-4.7) and its public pricing data confirm US east/west standard rates of 2 / 0.50 / 6 and long-context rates of 4 / 1 / 12. The page says requests exceeding 200K use the higher tier. US central rates are 10% higher. East/west batch discount is 20%; central advertises none. Grok 4.6 has the same rate fields.
+- **xAI:** the [Grok 4.7 model page](https://docs.x.ai/developers/models/grok-4.7) and its public pricing data confirm US east/west standard rates of 2 / 0.50 / 6 and long-context rates of 4 / 1 / 12. The page says prompts reaching 200K use the higher tier for the whole request, and Batch is billed at a 20% discount. On 2026-11-09 the model page lists us-east-1, us-west-2 and us-central-1 without regional price differences; the earlier 10% US-central uplift came from public pricing data and was not reconfirmed in this refresh. Grok 4.6 has the same rate fields.
 
 Select tools, region, endpoint, tier and actual token quantities before estimating a workload. This verifies listed rate cards, not every optional service or negotiated contract. Unknown workload charges still prevent a hard spending-ceiling claim.
 
@@ -74,7 +74,7 @@ These API rates do not describe subscription quota, including the consumer share
 
 ## Evidence boundary
 
-[DeepSWE v1.1](https://deepswe.datacurve.ai/) reports 113 tasks and a September 22, 2026 update (changelog last entry September 3). Re-fetched 2026-10-29: every score in this map matches the live data; no newer benchmark version or new model was found. The [structured evidence](https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json) has 70 configurations across 28 models; all use `mini-swe-agent`. Results are pass@1 over scored attempts with four whole-benchmark runs per configuration. Timeouts count as failures; some infrastructure/provider errors are excluded. The intervals reflect run-to-run uncertainty, not a guarantee about a user's task.
+[DeepSWE v1.1](https://deepswe.datacurve.ai/) reports 113 tasks and a September 22, 2026 update (changelog last entry September 3). Re-fetched 2026-11-09: `generated_at` is unchanged (2026-09-22T06:27:15Z), all 69 effort cells in this map match the live data, the board still shows the same 21 displayed costs, and the changelog has no entry after September 3; no newer benchmark version or new model was found. The [structured evidence](https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json) has 70 configurations across 28 models; all use `mini-swe-agent`. Results are pass@1 over scored attempts with four whole-benchmark runs per configuration. Timeouts count as failures; some infrastructure/provider errors are excluded. The intervals reflect run-to-run uncertainty, not a guarantee about a user's task.
 
 Model/harness results do not transfer unchanged to Codex, Claude Code, Antigravity, or Grok Build. A newer version or preview alias is not the same measured model. A blank effort entry means no measurement, not zero capability. The [changelog](https://deepswe.datacurve.ai/changelog) records pricing changes; historical raw JSON costs have differed from the rendered board. The Astra xhigh displayed and raw cost now agree at $4.43, replacing the older $6.52; its published token components and current standard rates also reconcile to $4.43 after rounding. All 21 numeric costs below match the rendered board checked on 2026-10-25. The seven default-hidden model rows retain unknown costs rather than importing unverified raw values. Reconciliation of the numeric claims is complete; unknown rows are not priced. Benchmark costs are historical evaluation statistics, not workload quotes.
 
@@ -150,23 +150,23 @@ Values are pass@1 percentages. The column names are source labels, not universal
 
 ## Locally observed availability, separate from benchmark scores
 
-Catalogs observed 2026-10-29; re-discover after runtime, account, host or workspace changes. Listed means catalog-visible, not inference-tested or entitlement-guaranteed.
+Catalogs observed 2026-11-09; re-discover after runtime, account, host or workspace changes. Listed means catalog-visible, not inference-tested or entitlement-guaranteed.
 
 | Runtime | Visible model selection | Supported effort observed | Execution evidence |
 | --- | --- | --- | --- |
 | Codex CLI 0.160.0 | `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra` | low, medium, high, xhigh, max, ultra | `gpt-6.1-sol` and `gpt-6-astra` high completed read-only review runs 2026-10-14; others catalog-only |
 | Codex CLI 0.160.0 | `gpt-6-luna`, `gpt-5.6-luna` | low, medium, high, xhigh, max | `gpt-5.6-luna` low passed earlier prompt/read/write fixtures; others catalog-only |
 | Codex CLI 0.160.0 | Hidden: `gpt-reserve`, `codex-auto-review`. Absent: `gpt-5.5` (retired from ChatGPT-login Codex 2026-10-14; API-key sessions unaffected) | — | Not selectable |
-| agy 1.4.10 | `gemini-3.8-flash-low`, `gemini-3.8-flash-medium`, `gemini-3.8-flash-high` | Encoded in slug | Earlier low prompt/read, scoped file creation and command launch evidence retained; exact write bytes and nested inference did not pass; medium/high listed only. Gemini 3.7, 3.6 and 3.1 Pro are no longer listed |
-| Claude Code 2.1.310 | `haiku`, `sonnet`, `opus`, `fable`, `best` | `--effort` low, medium, high, xhigh, max | Version 2.1.310 and non-inference authentication rechecked; non-inference auth status reports a first-party claude.ai Max login. Per-model entitlement remains unverified |
-| Grok Build 1.0.70 | `grok-4.7`, `grok-4.7-build-fast`, `grok-4.6`, `grok-4.5` | Not established by catalog | On 2026-10-29 the catalog/login observations alternated; the latest recorded check at 21:2xZ was unauthenticated. These are dated observations, not current access; live discovery remains required. Account entitlement and inference remain unverified. |
+| agy 1.5.3 | `gemini-3.8-flash-low`, `gemini-3.8-flash-medium`, `gemini-3.8-flash-high` | Encoded in slug | Earlier low prompt/read, scoped file creation and command launch evidence retained; exact write bytes and nested inference did not pass; medium/high listed only. Gemini 3.7, 3.6 and 3.1 Pro are no longer listed |
+| Claude Code 2.1.319 | `haiku`, `sonnet`, `opus`, `fable`, `best` | `--effort` low, medium, high, xhigh, max | Version 2.1.319 and non-inference authentication rechecked 2026-11-09; non-inference auth status reports a first-party claude.ai Max login. Per-model entitlement remains unverified |
+| Grok Build 1.0.70 | `grok-4.7`, `grok-4.7-build-fast`, `grok-4.6`, `grok-4.5` | Not established by catalog | On 2026-11-09 `grok models` reported a grok.com login with default `grok-4.7` and the same four models. On 2026-10-29 the login observations had alternated. These are dated observations, not current access; live discovery remains required. Account entitlement and inference remain unverified. |
 | Other providers in the table | No local adapter verified in this refresh | Unknown locally | Comparison-only; no installation or account access implied |
 
-The agy 1.4.10 catalog also lists `gemini-4-argon-low`, `gemini-4-argon-medium` and `gemini-4-argon-high`. On 2026-10-25 Argon low completed one authorized arithmetic turn with the expected marker, exit zero, no observed tools and verified root/direct-child absence. Medium/high remain catalog-only; broader file workflows remain unverified. Argon is the latest-model role candidate; Flash remains the lower measured coding candidate, without a measured Argon comparison.
+The agy 1.5.3 catalog also lists `gemini-4-argon-low`, `gemini-4-argon-medium` and `gemini-4-argon-high`. On 2026-10-25 Argon low completed one authorized arithmetic turn with the expected marker, exit zero, no observed tools and verified root/direct-child absence. Medium/high remain catalog-only; broader file workflows remain unverified. Argon is the latest-model role candidate; Flash remains the lower measured coding candidate, without a measured Argon comparison.
 
 The agy catalog also exposes Claude Opus 5.5 and Sonnet 5.5 (low/medium/high) and GPT-OSS 120B Medium. The headless-gemini skill also supports explicitly selected Opus 5.5 and Sonnet 5.5 through Antigravity, using its Claude/GPT pool rather than native Claude quota. Opus low completed a bounded literal response on 2026-10-25; Sonnet and other Claude effort levels remain catalog-only. Verify the current catalog and use the skill's Claude-specific guidance. GPT-OSS remains catalog-only and outside the bundled supervisor model allowlist. Gemini 4 Argon is now listed locally as well as in the Gemini API.
 
-[Claude's model documentation](https://code.claude.com/docs/en/model-config): on the Anthropic API, `haiku`, `sonnet` and `opus` resolve to the 5.5 models and `fable` to Fable 5.1 (Fable 5 in some gateway sessions); other cloud providers map aliases to older models. Haiku, Sonnet and Opus 5.5 and Fable 5/5.1 support effort low to max; the 5.5 models default to medium. This board measures Fable 5 and Opus 5, not their successors. Fable can bill usage credits; `-p` and SDK sessions bill it without asking, so never recommend or launch that billing path silently.
+[Claude's model documentation](https://code.claude.com/docs/en/model-config): on the Anthropic API, `haiku`, `sonnet` and `opus` resolve to the 5.5 models and `fable` to Fable 5.1 unless `ANTHROPIC_DEFAULT_FABLE_MODEL` is set; `best` resolves to the `fable` target where Fable is available, otherwise to `opus`. In Claude apps gateway sessions `fable` and `best` resolve to Fable 5. Other cloud providers map aliases to older models (rechecked 2026-11-09). Haiku, Sonnet and Opus 5.5 and Fable 5/5.1 support effort low to max; the 5.5 models default to medium. This board measures Fable 5 and Opus 5, not their successors. Fable can bill usage credits; `-p` and SDK sessions bill it without asking, so never recommend or launch that billing path silently.
 
 ## Refresh and update contract
 
