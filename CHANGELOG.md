@@ -13,6 +13,8 @@ or guard changes that neither add nor remove a skill.
 
 ## [Unreleased]
 
+## [3.1.2] — 2026-11-13
+
 ### Changed
 
 - Headless model map refreshed 2026-11-13 against primary sources and local catalogs. The special Claude role is now Fable 5.2 (requires Claude Code 2.1.321 or later), `best` resolves like `opus`, and the rate table adds Fable 5.2 and Gemini 4 Hydrogen. Mythos 5.2 and Gemini 4 Carbon are noted as listed but not in any local catalog.
