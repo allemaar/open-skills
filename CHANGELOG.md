@@ -13,6 +13,17 @@ or guard changes that neither add nor remove a skill.
 
 ## [Unreleased]
 
+### Changed
+
+- Headless model map refreshed 2026-11-13 against primary sources and local catalogs. The special Claude role is now Fable 5.2 (requires Claude Code 2.1.321 or later), `best` resolves like `opus`, and the rate table adds Fable 5.2 and Gemini 4 Hydrogen. Mythos 5.2 and Gemini 4 Carbon are noted as listed but not in any local catalog.
+- Local availability now records Codex CLI 0.169.0, Claude Code 2.1.323, agy 1.5.8 with Gemini 4 Hydrogen (low to xhigh) and an Argon orchestrator entry, and Grok Build 1.0.77. Newly listed models are catalog-only: no inference, benchmark or supervisor allowlist entry.
+- Per-source verification timestamps advance only for sources checked successfully. DeepSWE v1.1 is unchanged (generated 2026-09-22). The family runtime smoke test remains due.
+- Codex Luna evidence records thirteen parallel read-only runs and the stdin wait that occurs when `codex exec` stdin is not redirected.
+
+### Updating
+
+- No skills were added, removed or renamed. Projected references changed in headless-claude, headless-codex, headless-gemini, headless-grok and headless-update-models; existing installations change only through their selected update method.
+
 ## [3.1.1] — 2026-11-06
 
 ### Fixed
