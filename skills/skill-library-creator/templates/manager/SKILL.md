@@ -1,10 +1,10 @@
 ---
-name: {{MANAGER}}
+name: "{{MANAGER}}"
 description: >
   Manage {{FAMILY}} skills: help/list, create/improve/assess/boil, import/adopt, install/check, rename/retire, compare upstream, upgrade and recover. Use these requests with the {{FAMILY}} family or its skills.
-family: {{FAMILY}}
-skill-version: {{VERSION}}
-updated: {{DATE}}
+family: "{{FAMILY}}"
+skill-version: "{{VERSION}}"
+updated: "{{DATE}}"
 ---
 
 # {{FAMILY}} Skills Manager
