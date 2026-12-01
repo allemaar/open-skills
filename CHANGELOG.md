@@ -19,7 +19,6 @@ or guard changes that neither add nor remove a skill.
 
 ### Changed
 - Headless model freshness: runtime age alone no longer triggers a refresh; the five freshness checkers and `references/freshness.md` act on dated evidence. `docs/installation.md` documents the change.
-
 - Headless provider skills select from their bundled task/model/effort guidance without requiring the selector, updater, task assessor or unrelated provider runtimes. Explicit choices and caller restrictions remain controlling.
 - Headless-models compares providers and native rosters without requiring local command-line installations for advisory-only use. Execution availability stays separately checked.
 - Route-task is now an optional, explicitly requested experimental task assessment. Its rubric reports task requirements and planning signals; it no longer resolves model or effort bands or runs automatically before dispatch.
