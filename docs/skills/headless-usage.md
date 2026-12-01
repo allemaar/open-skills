@@ -31,11 +31,12 @@ Start with a concrete request. For example:
 
 ## Flow
 
-1. Discover available authenticated usage surfaces without inference or credential-store access.
-2. Prefer the Codex desktop usage tool when available; otherwise use the Windows direct reader for Codex. Use that reader for Antigravity on Windows, or verified native surfaces on other platforms; report unavailable routes.
-3. For Claude or Grok, inspect an existing usage surface or use a bounded supervised terminal session; Grok startup hooks and MCP integrations may run.
-4. Distinguish live, cached, unverified and unavailable readings; report timestamps, reset windows and gaps.
-5. On timeout or interruption, stop only owned readers within the cleanup bound; retain completed readings and report partial or unverified cleanup honestly.
+1. Scope access discovery to the providers requested for this quota query; shared access guidance does not require unrelated routes.
+2. Discover available authenticated usage surfaces without inference or credential-store access.
+3. Prefer the Codex desktop usage tool when available; otherwise use the Windows direct reader for Codex. Use that reader for Antigravity on Windows, or verified native surfaces on other platforms; report unavailable routes.
+4. For Claude or Grok, inspect an existing usage surface or use a bounded supervised terminal session; Grok startup hooks and MCP integrations may run.
+5. Distinguish live, cached, unverified and unavailable readings; report timestamps, reset windows and gaps.
+6. On timeout or interruption, stop only owned readers within the cleanup bound; retain completed readings and report partial or unverified cleanup honestly.
 
 ## Common questions
 

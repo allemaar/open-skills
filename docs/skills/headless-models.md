@@ -2,13 +2,13 @@
 
 [All skill guides](../README.md) · [Catalog](../../SKILLS.md)
 
-You need a model for a task, but a benchmark ranking does not establish runtime access or workload cost. Headless-models filters by output, tools, privacy, budget and latency, then compares dated performance evidence with current availability.
+You need a task-fit comparison across models, providers or a supplied native roster. Headless-models owns the maintained matrix and compares dated evidence with output, tool, privacy, budget and latency requirements. Advisory comparison can proceed when local command-line tools are absent; execution stays unknown until checked.
 
 Benchmark cost, API pricing and subscription quota are distinct. Coding results inform comparable coding work, not prose or research accuracy; an unmeasured task family stays unmeasured.
 
 ## Where it fits
 
-Use it to recommend a setup. The updater owns a separate refresh, and each provider skill owns execution details.
+Use this optional read-only comparison view. Complete provider skills consume their own bundled projections without invoking it; the updater separately maintains those projections.
 
 **Family:** Orchestration & dispatch. **Subagents:** No subagent step prescribed.
 
@@ -31,17 +31,24 @@ Start with a concrete request. For example:
 
 ## Flow
 
-1. Define output needs and constraints
-2. Check current provider evidence and local availability separately
-3. Compare suitable choices and disclose cost uncertainty
-4. Recommend a supported route without changing the caller's selection
-5. Preserve dated login ordering and use live discovery for current access; no historical observation proves present entitlement.
+1. Establish output requirements and caller constraints, preserving explicit model and effort fields.
+2. Read the dated task-fit evidence and resolve the applicable freshness decision.
+3. For advisory comparison, label unobserved availability unknown; check only relevant runtimes before an execution claim.
+4. Recommend a conditional or executable setup with evidence dates, cost basis and gaps; never dispatch or change settings.
 
 ## Common questions
 
 **Does a listed model have proven inference access?**
 
 No. Catalog visibility, entitlement and successful execution are distinct observations.
+
+**Can I compare models without a local CLI?**
+
+Yes. Use dated evidence or a supplied native roster and mark local execution unknown or unavailable. Do not invent access, install a CLI or require unrelated providers.
+
+**Does an old runtime trial force a model-guidance refresh?**
+
+Not by age alone. Runtime observations remain dated historical evidence; missing, invalid, failed or invalidated evidence still raises a reminder. Guidance sources retain the configured age reminder.
 
 ## It is working when
 

@@ -1,6 +1,6 @@
 # YON Conformance
 
-**54 / 54** skills that ship a `protocol.yon` pass YON conformance validation, checked with the public [`@younndai/yon-parser`](https://www.npmjs.com/package/@younndai/yon-parser) using the `exec` profile. 38 skills are Markdown-only.
+**54 / 54** skills that ship a `protocol.yon` pass YON conformance validation, checked with the public [`@younndai/yon-parser`](https://www.npmjs.com/package/@younndai/yon-parser) using the `exec` profile. 39 skills are Markdown-only.
 
 > Run it yourself: `npx @younndai/yon-parser validate skills/<skill>/protocol.yon --profile exec`.
 > Regenerate this table: `node tools/conformance.mjs`. Enforced in CI on every push.
@@ -11,6 +11,7 @@
 | `agent-output` | — | — (md-only) |
 | `ask-gate` | exec | ✅ valid |
 | `ask-me` | — | — (md-only) |
+| `audit-code-comments` | — | — (md-only) |
 | `audit-coupled-constant` | — | — (md-only) |
 | `budget-check` | exec | ✅ valid |
 | `build-prototype` | exec | ✅ valid |

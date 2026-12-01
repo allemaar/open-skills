@@ -18,6 +18,16 @@ Manual copying needs no package manager. The bundled install.mjs uses Node built
 
 The optional skills CLI is a separate tool. As checked on 2026-11-05, package 1.7.6 requires Node >=22.20.0. This is not a new Node requirement for the skill collection or bundled installer. Exact paths and reload behavior belong to your runtime. Claude Code commonly uses ~/.claude/skills; current Codex can use ~/.agents/skills. Establish the actual selected project/global destination and existing installation before writing.
 
+## Standalone headless skills
+
+Install the complete folder for only the provider you need: headless-codex, headless-claude, headless-gemini (Antigravity), or headless-grok. Each includes its required references and helpers, including a projected task/model/effort map. The model map has one maintained source, but its owner is not an execution-time dependency. A usable provider runtime, authorized identity and bounded supervisor are still required for execution.
+
+An explicit model and effort are preserved and checked. An unspecified field is selected from the bundled provider guidance without invoking a sibling or probing unrelated runtimes. An unavailable explicit choice or missing runtime blocks that route; it does not install software, change accounts or select a fallback.
+
+Headless-models is optional for comparison and can give advisory results with execution availability marked unknown when no local runtime is available. Headless-update-models is an optional maintenance route. Route-task is an optional experimental task assessor; none is required by a provider skill. Local restrictions, such as a request-only model list, are caller policy rather than personal rules embedded in public skills.
+
+Model-guidance age reminders do not treat old runtime trials as fresh execution or as a reason to install the updater. Historical trial dates and gaps remain visible. If guidance is due and the updater is absent, the outer parent can recheck decision-relevant primary sources and the local catalog into session or authorized private evidence, then accept the dated snapshot or report the exact blocker. A durable family refresh still needs its canonical owner.
+
 ## Selected copies and the bundled installer
 
 Start from a published release at the [release page](https://github.com/allemaar/open-skills/releases) when you want frozen instructions. Read its migration notes and complete selected folders, including required companions. The README's copy example and install.mjs are source you can inspect.

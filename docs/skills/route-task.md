@@ -2,24 +2,25 @@
 
 [All skill guides](../README.md) · [Catalog](../../SKILLS.md)
 
-You are sizing a task and need a reasoned capability recommendation before dispatch. Route-task scores scope, coupling, risk, uncertainty and verification, then derives an advisory capability band, effort volume and separate plan gate.
+Route-task is an explicitly requested experimental assessment of task requirements, scope, coupling, risk, uncertainty and verification. It can retain an uncalibrated numerical research record and a separate planning signal.
 
-The rubric is experimental. It resolves bands against the live runtime roster, records drivers and actual resolution, and falls back to the session model when the roster is ambiguous. The score does not authorize dispatch or spending.
+It does not select models or effort, resolve a live roster, dispatch work, or run automatically before other skills. Provider skills make their own bounded selections; headless-models is an optional comparison owner.
 
 ## Where it fits
 
-Use it for advisory task sizing. Caller-options handles venue and isolation; budget-check assesses a pre-wave usage boundary.
+Use this optional assessor when you explicitly want task assessment. Model choice belongs to the selected provider skill or headless-models; execution does not depend on route-task.
 
 **Family:** Orchestration & dispatch. **Subagents:** No subagent step prescribed.
 
 ## When to use it
 
-- You are sizing a task for dispatch.
-- You need to decide whether design remains open.
+- You explicitly request task scoring or a task-requirements assessment.
+- You want to examine unresolved design and verification needs.
 
 ## When not to use it
 
-- You need a budget gate or worker-isolation decision.
+- You need model or effort selection, provider execution, a budget gate or an isolation decision.
+- Routine dispatch where no task assessment was requested.
 
 ## How to use it
 
@@ -31,11 +32,10 @@ Start with a concrete request. For example:
 
 ## Flow
 
-1. Score five task properties using evidence.
-2. Explain drivers and derive capability and volume.
-3. Report the plan gate and resolve against the live runtime roster.
-4. Treat the recommendation as advisory.
-5. Use the defined local inline card when no configured sink exists, including did-not-use decisions and unknown observations.
+1. Describe task requirements, uncertainty, verification and assurance needs from evidence.
+2. If useful, compute the experimental axes and tuple without translating them into model or effort controls.
+3. Return the independent design-open planning signal and unknowns.
+4. Report inline; use a configured research sink only when authorized for this assessment.
 
 ## Common questions
 
@@ -43,9 +43,14 @@ Start with a concrete request. For example:
 
 No. The plan gate depends on unresolved design or a plan requirement, independently of the score.
 
+**Do headless skills need this assessor?**
+
+No. Each complete provider folder uses its bundled guidance without route-task, the selector or the updater.
+
 ## It is working when
 
-- The routing record contains evidence-based axis drivers, derived tuple, plan-gate result and actual runtime resolution or unknown.
+- The response explains task requirements and unknowns without selecting a model, effort, venue or paid route.
+- No assessment or logging is imposed on unrelated work.
 
 ## Subagents
 
@@ -55,7 +60,7 @@ This describes the skill's own workflow. Available tools and the runtime's permi
 
 ## What you get
 
-An advisory routing record and plan-gate result.
+An evidence-based task assessment, assurance needs, planning signal and optional experimental tuple.
 
 ## Source and installation
 

@@ -1,6 +1,6 @@
 # Skill guides
 
-These guides cover all **92 skills**: what each does, where it fits, when to use it, a request to try, its flow, practical questions and signs of a useful result.
+These guides cover all **93 skills**: what each does, where it fits, when to use it, a request to try, its flow, practical questions and signs of a useful result.
 
 I keep these guides alongside the skills to help you choose what fits. Read a guide first, then its linked source for the complete procedure and safeguards. [Install or update a skill](installation.md) or browse the [compact catalog](../SKILLS.md).
 
@@ -84,12 +84,12 @@ Subagent labels describe the skill's own workflow: **No subagent step prescribed
 | [headless-codex](skills/headless-codex.md) | Run a bounded Codex CLI task with scoped authority. | Part of the workflow |
 | [headless-gemini](skills/headless-gemini.md) | Run a bounded Gemini or Claude task through Antigravity CLI (agy), using a locally available model and a capable supervisor. | Part of the workflow |
 | [headless-grok](skills/headless-grok.md) | Run a bounded Grok Build CLI task using selected permissions. | Part of the workflow |
-| [headless-models](skills/headless-models.md) | Select a headless model using capability, cost and availability evidence. | No subagent step prescribed |
+| [headless-models](skills/headless-models.md) | Compare models and effort using shared task-fit evidence, with execution access checked separately. | No subagent step prescribed |
 | [headless-update-models](skills/headless-update-models.md) | Refresh canonical headless model evidence and consumer projections. | No subagent step prescribed |
 | [headless-usage](skills/headless-usage.md) | Read available account usage and reset information across supported harnesses. | No subagent step prescribed |
 | [multi-agent-mode](skills/multi-agent-mode.md) | Activates assisted mode: the lead works directly and delegates useful independent slices. | Conditional |
 | [orchestrate-mode](skills/orchestrate-mode.md) | Activates dispatch-only coordination of governed worker tasks. | Conditional |
-| [route-task](skills/route-task.md) | Recommends task capability and effort routing using an experimental rubric. | No subagent step prescribed |
+| [route-task](skills/route-task.md) | Optionally assess task requirements and planning needs with an experimental rubric. | No subagent step prescribed |
 
 ## Orientation
 
@@ -118,6 +118,7 @@ Subagent labels describe the skill's own workflow: **No subagent step prescribed
 
 | Skill | What it does | Subagents |
 |---|---|---|
+| [audit-code-comments](skills/audit-code-comments.md) | Classifies every code comment against its code, then reports, prunes or migrates only what the chosen mode allows. | Conditional |
 | [audit-coupled-constant](skills/audit-coupled-constant.md) | Audit duplicated constants for drift. | No subagent step prescribed |
 | [build-prototype](skills/build-prototype.md) | Builds and exercises a bounded runnable experiment to answer a design question. | No subagent step prescribed |
 | [debug-task](skills/debug-task.md) | Reproduces and diagnoses a specific defect through bounded probes and verifies an authorized repair. | No subagent step prescribed |

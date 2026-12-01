@@ -14,7 +14,13 @@ The [fetcher](../scripts/fetch-deepswe.mjs) fetches public benchmark evidence wi
 
 Probe local catalogs separately: `codex --version` and `codex debug models`; `agy --version` and `agy models`; `grok --version`, `grok --help` and `grok models`; Claude version/help and provider-specific model documentation. Use only exposed models. Do not dump Codex's full catalog, which includes large embedded instructions; extract slugs, visibility and supported efforts. Preserve account availability as unknown when it cannot be established without a paid or permission-changing call.
 
-For every changed recommendation, retain the exact compared model/effort/harness, date, relevant task family, quality uncertainty, cost basis, local feasibility and reason to change. The matrix supports nine provider families in its seed, but adding relevant providers is expected. Non-coding tasks need their own primary evaluations before receiving measured quality claims.
+Maintain the canonical task/provider/model/effort starting policy as inferred guidance, separate from measured benchmark evidence and verified execution. Preserve standalone provider consumers and comparison when an unrelated CLI is absent. For every changed recommendation, retain the exact compared model/effort/harness, date, relevant task family, quality uncertainty, cost basis, local feasibility and reason to change. The matrix supports nine provider families in its seed, but adding relevant providers is expected. Non-coding tasks need their own primary evaluations before receiving measured quality claims.
+
+## Runtime evidence remains historical
+
+Classify retained execution observations as `evidenceKind=runtime`; omitted or `guidance` entries remain subject to the guidance age reminder. Catalog, help, pricing and benchmark-publication checks do not rerun a local fixture. This updater launches no inference. Preserve runtime verification and attempt timestamps, outcomes, invalidation, coverage and gaps unless a separately authorized bounded execution provides directly inspected evidence for that exact source. An inspected retained receipt may correct its record only to the receipt's actual execution time, never the current documentation-check time. Do not combine partial markers into a full-family pass or clear an unresolved failure by reclassifying it.
+
+Report each runtime source's dated coverage and missing workflows. Historical runtime age alone does not make guidance due; missing/invalid dates, failed/partial attempts and invalidation still do. If current execution is necessary for the requested work and cannot be established within its authorization, report that blocker or propose the separately bounded trial. Never imply that the family documentation refresh includes it.
 
 ## Apply an authorized update
 

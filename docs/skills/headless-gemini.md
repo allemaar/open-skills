@@ -6,9 +6,11 @@ You need a bounded task run through an existing Antigravity CLI installation and
 
 Tool and path permissions must match the authorized task. Monitoring can detect actions after dispatch but is not proof of an enforced isolation boundary.
 
+The complete provider folder is independently usable. Explicit model and effort choices are preserved; only missing fields are completed from its bundled task/model/effort policy, subject to selected-runtime support and caller restrictions.
+
 ## Where it fits
 
-Use this for an authorized Antigravity CLI task, not the separate Gemini CLI.
+Use this for an authorized Antigravity CLI task, not the separate Gemini CLI. Headless-models, route-task and the updater are optional siblings, not execution prerequisites.
 
 **Family:** Orchestration & dispatch. **Subagents:** Part of the workflow.
 
@@ -33,10 +35,11 @@ Start with a concrete request. For example:
 
 ## Flow
 
-1. Check the installed Antigravity CLI, authentication, model access and effective configuration.
-2. Set exact authorized tools and paths; stop when required isolation cannot be independently established.
-3. Otherwise disclose that monitoring detects actions after dispatch, then launch a bounded supervised task.
-4. Validate the output and report limitations and gaps.
+1. Use only this provider’s bundled selection guidance and relevant runtime checks; preserve explicit fields and do not probe unrelated providers.
+2. Check the installed Antigravity CLI, authentication, model access and effective configuration.
+3. Set exact authorized tools and paths; stop when required isolation cannot be independently established.
+4. Otherwise disclose that monitoring detects actions after dispatch, then launch a bounded supervised task.
+5. Validate the output and report limitations and gaps.
 
 ## Common questions
 
@@ -51,6 +54,14 @@ No. Inspect the observed tool actions and targets, process result and cleanup, t
 **Can this route use Claude instead of Gemini?**
 
 Supported Claude selections through Antigravity require an explicit choice of that family and account route. They use Antigravity tools and its account pool, not native Claude Code permissions or quota guarantees. Check the live model catalog and selected route before launch.
+
+**Must I install the selector, updater or task assessor?**
+
+No. Copy the complete provider folder with its required local resources. An unavailable explicit model or missing runtime blocks that route without installing software or choosing a substitute.
+
+**What if guidance is dated and I did not install the updater?**
+
+The updater remains optional. The outer parent can recheck decision-relevant primary sources and the current local catalog into session or private evidence, then accept the dated snapshot or report a blocker. Bundled files are not silently rewritten. Historical runtime age alone is not a guidance reminder, and its dates and gaps remain visible.
 
 ## It is working when
 
@@ -80,6 +91,9 @@ The guide explains usage. Read the linked skill and its applicable references be
 - [skills/headless-gemini/references/run-contract.md](../../skills/headless-gemini/references/run-contract.md)
 - [skills/headless-gemini/references/freshness.md](../../skills/headless-gemini/references/freshness.md)
 - [skills/headless-gemini/references/claude-models.md](../../skills/headless-gemini/references/claude-models.md)
+- [skills/headless-gemini/references/model-selection.md](../../skills/headless-gemini/references/model-selection.md)
+- [skills/headless-gemini/references/model-state.json](../../skills/headless-gemini/references/model-state.json)
+- [skills/headless-gemini/scripts/check-model-freshness.mjs](../../skills/headless-gemini/scripts/check-model-freshness.mjs)
 - [Installation and updates](../installation.md)
 
 [License](../../LICENSE) · [Trademark policy](../../TRADEMARK.md)

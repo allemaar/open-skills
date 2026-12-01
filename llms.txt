@@ -1,8 +1,8 @@
 # open-skills
 
-Version: 3.1.2
+Version: 4.0.0
 
-> Reusable, inspectable skills for AI coding agents (Claude Code, Codex, any runtime that reads the open Agent Skills format). Every skill has a readable SKILL.md; 54 of 92 also carry a protocol.yon — a declarative, mechanically validatable account of steps, rules, and gates. Validation proves the declared structure, not runtime obedience. Apache-2.0. Read before you trust.
+> Reusable, inspectable skills for AI coding agents (Claude Code, Codex, any runtime that reads the open Agent Skills format). Every skill has a readable SKILL.md; 54 of 93 also carry a protocol.yon — a declarative, mechanically validatable account of steps, rules, and gates. Validation proves the declared structure, not runtime obedience. Apache-2.0. Read before you trust.
 
 ## About YON (YounndAI Object Notation™)
 The protocol.yon files are written in YON (https://github.com/YounndAI/yon), a stream-first data format for AI-agent workflows with a public spec (https://github.com/YounndAI/yon-spec) and an Apache-2.0 reference parser (@younndai/yon-parser). YON makes a skill's declared rules (MUST / MUST_NOT) and gates (ABORT / WARN) inspectable as named, typed objects; it does not enforce runtime obedience.
@@ -93,7 +93,7 @@ Updating later: these are frozen copies — they do not change until you re-copy
 - headless-usage [protocol.yon] — Read current quota, usage and reset times across Codex, Claude Code, Antigravity and Grok Build. — triggers: /headless-usage, show my quotas, how much usage is left
 - multi-agent-mode [md-only] — Activate multi-agent mode: the lead agent still works directly but delegates independent helper slices when useful. — triggers: /multi-agent-mode, multi-agent mode, use helper agents, work with subagents
 - orchestrate-mode [md-only] — Activate orchestrator mode in the current session: the lead agent dispatches governed worker subagents and does not execute concrete work directly. — triggers: /orchestrate-mode, become an orchestrator, orchestrator mode, delegate everything
-- route-task [md-only] — EXPERIMENTAL capability-routing rubric — score a task on five task-readable axes (Risk, Uncertainty, Scope, Coupling, Verification) to derive WHO should execute (capability band 0–3) and HOW HARD they should try (volume 0–24), plus an evidence-derived plan gate. — triggers: /route-task, which model should handle this, how should I route this task, score this task
+- route-task [md-only] — EXPERIMENTAL optional task assessment. — triggers: /route-task, score this task
 
 ### Orientation
 - orient-gaps [protocol.yon] — Answers "What is stuck or missing?" on any subject — blockers (on you vs on others), open forks, loose ends, and inferred silent gaps, computed fresh via a bounded read-only subagent. — triggers: /orient-gaps, what's stuck, what's not done, what's missing here
@@ -113,6 +113,7 @@ Updating later: these are frozen copies — they do not change until you re-copy
 - teach-topic [md-only] — Teach toward a learner goal through explanation, suitable practice, feedback and review. — triggers: /teach-topic, teach me this topic, help me practice this skill, continue my learning on this
 
 ### Code & architecture
+- audit-code-comments [md-only] — Inventory the code comments in a repository, classify each one against the code it sits beside (tautology, stale, excuse, decision, keep, uncertain), then report, prune or strictly migrate them: delete noise, turn excuse comments into issue drafts, move decisions into ADRs, and optionally lock the result with a per-file comment ratchet. — triggers: /audit-code-comments, audit the comments in this repo, clean up code comments, move comments to ADRs
 - audit-coupled-constant [md-only] — Audit every site of a constant whose value is duplicated across multiple call sites (retry budgets, timeouts, page sizes, magic numbers, feature flags). — triggers: /audit-coupled-constant, audit budget consistency, find all sites of this value, check coupled invariant
 - build-prototype [protocol.yon] — Build and exercise the smallest runnable artifact that answers a stated design question. — triggers: build a prototype, make a runnable experiment for this design
 - debug-task [md-only] — Reproduce and diagnose a specific software defect, then apply and verify a repair only when authorized. — triggers: /debug-task, debug this failure, reproduce and fix this bug, diagnose this regression

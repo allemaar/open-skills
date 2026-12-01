@@ -185,6 +185,70 @@
         "Questions stop when the brief is sufficient or the person ends the interview."
       ]
     },
+    "audit-code-comments": {
+      "summary": "Classifies every code comment against its code, then reports, prunes or migrates only what the chosen mode allows.",
+      "when": [
+        "Comments in a repository repeat the code, contradict it or hide postponed work, and you want an inventory before anyone edits.",
+        "You want TODO and workaround comments turned into issue drafts, or recorded reasons moved into ADR entries.",
+        "You want a JavaScript or TypeScript repository to stop gaining comments, with a per-file comment ratchet."
+      ],
+      "avoid": [
+        "You want a diff reviewed for bugs; use cold-review.",
+        "The text is documentation prose rather than code comments; use prose-audit.",
+        "You need removals in Go or another language without a bundled remover; those stay report-only."
+      ],
+      "example": "/audit-code-comments Run report mode on src/ in this repository: count the comments, classify them and list issue and ADR candidates without editing anything.",
+      "steps": [
+        "Confirm the repository, base branch, mode, paths and whether a ratchet is wanted; record the starting commit. Without a named mode it runs report.",
+        "Build the protected list, including a repository search for words that code reads from comments, and note generated, vendored and string-catalog paths to exclude.",
+        "Count comments with the skill's own listers and size the run; anything beyond the small tier waits for a budget yes.",
+        "Give each comment in scope exactly one category: tautology, stale, excuse, decision, keep or uncertain.",
+        "Show counts, every uncertain item, samples and the removal estimate; prune and strict need a yes on the classification before a branch is created.",
+        "Draft issues for excuses and, in strict, validated ADR entries; remove comments only through the parser-backed scripts whose guards must pass.",
+        "Run an independent review of drafts before filing or merging, verify builds and protected markers after edits, add the ratchet if opted in, then report and hand off."
+      ],
+      "delegation": {
+        "mode": "conditional",
+        "detail": "Up to about 150 comments it works inline. Larger scopes use a reviewed pilot batch, then read-only classification workers of about 150 to 200 comments each, with the same batches run inline when subagents are unavailable. An independent review of issue drafts and ADR entries is required before anything is filed or merged; cold-review is one way to run it."
+      },
+      "outputs": "A classification report with counts per category, uncertain items and removal estimates; in the modes that allow it, issue drafts, validated ADR entries, a branch with guarded removals and an optional comment ratchet. Filing, commits, pushes and pull requests wait for your yes.",
+      "sources": [
+        "skills/audit-code-comments/SKILL.md",
+        "skills/audit-code-comments/references/classify.md",
+        "skills/audit-code-comments/references/protected-comments.md",
+        "skills/audit-code-comments/references/parsing.md",
+        "skills/audit-code-comments/references/destinations.md",
+        "skills/audit-code-comments/references/ratchet.md",
+        "skills/audit-code-comments/references/field-notes.md"
+      ],
+      "overview": [
+        "A codebase collects comments that repeat a function name, describe code that has since changed, or say \"for now\" about a shortcut nobody tracked. Deleting them by keyword or length removes the few that hold a real reason, and can remove comments that tools read. This skill judges each comment beside its code first, and changes the repository only afterwards and only as far as the mode allows.",
+        "Report and issues-only write nothing to the repository. Prune deletes tautology and stale comments on a new branch; strict also moves each validated decision into an ADR entry and needs your recorded yes that you own the comment policy. Removal goes through the TypeScript compiler or Python's tokenize, and a guard refuses any edit that changes non-comment tokens or an unselected comment. Lint, type, coverage, bundler and license comments, plus markers your code reads, are protected in every mode."
+      ],
+      "position": "Use this when the comments themselves are the subject. Cold-review independently checks the issue drafts and ADR entries before filing; insight-cross-examine can settle the mode and comment policy when owners disagree. Prose-audit covers documentation prose, and audit-coupled-constant covers duplicated values.",
+      "questions": [
+        {
+          "question": "Will it delete a TODO comment right away?",
+          "answer": "No. An excuse comment stays until its issue is filed and linked. Then it is removed or replaced with a one-line link to the issue."
+        },
+        {
+          "question": "What happens to a comment it cannot judge?",
+          "answer": "It is classified uncertain, kept in place and listed in the report. Unclassified comments are never removed."
+        },
+        {
+          "question": "Does it use my repository's TypeScript install?",
+          "answer": "Not for audits. The remover takes the compiler only from an explicit path outside the audited repository, and fetching one is a download that needs your yes first. The ratchet, meant for your own CI, may use the repository's compiler."
+        },
+        {
+          "question": "What does the ratchet guarantee?",
+          "answer": "Each counted file may lose ordinary comments but not gain them, and protected comments recorded in the baseline may not disappear. It counts lines and kinds, not identities, so a swapped comment within the allowance still needs review."
+        }
+      ],
+      "working": [
+        "Every comment in scope, or in the stated sample, has exactly one category with recorded evidence, and uncertain items are listed rather than removed.",
+        "Removals passed the token guard, protected markers are still present, and issue drafts and ADR entries carry no internal ids, private names, paths or secrets."
+      ]
+    },
     "audit-coupled-constant": {
       "summary": "Audit duplicated constants for drift.",
       "when": [
@@ -989,7 +1053,9 @@
       ],
       "example": "/headless-claude Use the selected Claude model to inspect src/parser for edge cases, read-only, with a two-minute deadline and a retained report.",
       "steps": [
-        "Check CLI access, help, model, permissions and model-evidence freshness. Resolve due evidence through the parent’s refresh-or-continue-dated choice; reuse that choice only for the same snapshot and reasons. A changed snapshot or new invalidator may require another offer. A child with due evidence and no supplied parent decision stops for that choice and never refreshes automatically.",
+        "Use only this provider’s bundled selection guidance and relevant runtime checks; preserve explicit fields and do not probe unrelated providers.",
+        "Check CLI access, model, permissions and bundled freshness. The outer parent resolves any guidance reminder; historical execution dates remain visible, and a standalone install has a bounded recheck path without the updater.",
+        "When using a role, put its applicable instructions and directive pointers in the explicit brief instead of assuming custom-agent discovery.",
         "Define exact scope, deadline, tools and cancellation",
         "Launch under a retained supervisor and monitor output",
         "Validate the result and report limitations"
@@ -1007,13 +1073,17 @@
         "skills/headless-claude/references/permissions.md",
         "skills/headless-claude/references/process-supervision.md",
         "skills/headless-claude/references/fixed-dispatch.md",
-        "skills/headless-claude/references/freshness.md"
+        "skills/headless-claude/references/freshness.md",
+        "skills/headless-claude/references/model-selection.md",
+        "skills/headless-claude/references/model-state.json",
+        "skills/headless-claude/scripts/check-model-freshness.mjs"
       ],
       "overview": [
         "You want a separate Claude Code process to inspect a bounded part of a repository while the parent keeps control of the run. The skill first checks the actual CLI, authentication, model and supported permissions, then specifies the directory, allowed tools, deadline, output capture and cancellation path.",
-        "A retained supervisor captures both output streams and startup evidence, monitors the child and can stop its process tree. Restrict tools and permissions to the approved scope, preserve partial output on failure, and independently check the requested result: a zero exit code establishes only process completion."
+        "A retained supervisor captures both output streams and startup evidence, monitors the child and can stop its process tree. Restrict tools and permissions to the approved scope, preserve partial output on failure, and independently check the requested result: a zero exit code establishes only process completion.",
+        "The complete provider folder is independently usable. Explicit model and effort choices are preserved; only missing fields are completed from its bundled task/model/effort policy, subject to selected-runtime support and caller restrictions."
       ],
-      "position": "Use headless-claude to supervise a specific Claude Code CLI task. Headless-usage checks available quota separately; verify can independently assess the resulting artifact.",
+      "position": "Use headless-claude to supervise a specific Claude Code CLI task. Headless-usage checks available quota separately; verify can independently assess the resulting artifact. Headless-models, route-task and the updater are optional siblings, not execution prerequisites.",
       "questions": [
         {
           "question": "Does listing a tool automatically authorize it in a noninteractive run?",
@@ -1022,6 +1092,14 @@
         {
           "question": "What if authentication or the chosen model is unavailable?",
           "answer": "Report the exact blocker and stop. Do not silently change model, credentials, provider or billing route."
+        },
+        {
+          "question": "Must I install the selector, updater or task assessor?",
+          "answer": "No. Copy the complete provider folder with its required local resources. An unavailable explicit model or missing runtime blocks that route without installing software or choosing a substitute."
+        },
+        {
+          "question": "What if guidance is dated and I did not install the updater?",
+          "answer": "The updater remains optional. The outer parent can recheck decision-relevant primary sources and the current local catalog into session or private evidence, then accept the dated snapshot or report a blocker. Bundled files are not silently rewritten. Historical runtime age alone is not a guidance reminder, and its dates and gaps remain visible."
         }
       ],
       "working": [
@@ -1040,6 +1118,7 @@
       ],
       "example": "/headless-codex Review the failing tests in this package read-only; use the selected model, a ten-minute deadline and a retained result file.",
       "steps": [
+        "Use only this provider’s bundled selection guidance and relevant runtime checks; preserve explicit fields and do not probe unrelated providers.",
         "Inspect CLI access, configuration, model and permissions",
         "Set explicit scope, deadline and supervision",
         "Capture events and monitor the child through completion",
@@ -1055,17 +1134,29 @@
         "skills/headless-codex/protocol.yon",
         "skills/headless-codex/references/access.md",
         "skills/headless-codex/references/run-contract.md",
-        "skills/headless-codex/references/model-selection.md"
+        "skills/headless-codex/references/model-selection.md",
+        "skills/headless-codex/references/freshness.md",
+        "skills/headless-codex/references/model-state.json",
+        "skills/headless-codex/scripts/check-model-freshness.mjs"
       ],
       "overview": [
         "A focused task can run in a separate non-interactive Codex CLI process while a parent supervises it. Before launch the parent discovers current CLI and account capabilities, binds a working directory and permissions, and records a deadline, output capture and cancellation path.",
-        "A successful process exit can still leave an incomplete or incorrect result. The supervisor examines the terminal result and independently checks the artifact or change; unsupported explicit model choices and permission failures stop the run."
+        "A successful process exit can still leave an incomplete or incorrect result. The supervisor examines the terminal result and independently checks the artifact or change; unsupported explicit model choices and permission failures stop the run.",
+        "The complete provider folder is independently usable. Explicit model and effort choices are preserved; only missing fields are completed from its bundled task/model/effort policy, subject to selected-runtime support and caller restrictions."
       ],
-      "position": "Use this for one bounded Codex CLI task under a capable supervisor. Headless-models compares setups; headless-usage reports available quota information.",
+      "position": "Use this for one bounded Codex CLI task under a capable supervisor. Headless-models compares setups; headless-usage reports available quota information. Headless-models, route-task and the updater are optional siblings, not execution prerequisites.",
       "questions": [
         {
           "question": "Does finding the CLI prove the requested model is available?",
           "answer": "No. Authentication, model access, effective configuration and supervision are separate observations."
+        },
+        {
+          "question": "Must I install the selector, updater or task assessor?",
+          "answer": "No. Copy the complete provider folder with its required local resources. An unavailable explicit model or missing runtime blocks that route without installing software or choosing a substitute."
+        },
+        {
+          "question": "What if guidance is dated and I did not install the updater?",
+          "answer": "The updater remains optional. The outer parent can recheck decision-relevant primary sources and the current local catalog into session or private evidence, then accept the dated snapshot or report a blocker. Bundled files are not silently rewritten. Historical runtime age alone is not a guidance reminder, and its dates and gaps remain visible."
         }
       ],
       "working": [
@@ -1085,6 +1176,7 @@
       ],
       "example": "/headless-gemini Review the error-handling path in parser.mjs in this trusted workspace. Use the selected locally available model, approved reads and a finite deadline; report observed actions and isolation limits.",
       "steps": [
+        "Use only this provider’s bundled selection guidance and relevant runtime checks; preserve explicit fields and do not probe unrelated providers.",
         "Check the installed Antigravity CLI, authentication, model access and effective configuration.",
         "Set exact authorized tools and paths; stop when required isolation cannot be independently established.",
         "Otherwise disclose that monitoring detects actions after dispatch, then launch a bounded supervised task.",
@@ -1104,13 +1196,17 @@
         "skills/headless-gemini/references/access.md",
         "skills/headless-gemini/references/run-contract.md",
         "skills/headless-gemini/references/freshness.md",
-        "skills/headless-gemini/references/claude-models.md"
+        "skills/headless-gemini/references/claude-models.md",
+        "skills/headless-gemini/references/model-selection.md",
+        "skills/headless-gemini/references/model-state.json",
+        "skills/headless-gemini/scripts/check-model-freshness.mjs"
       ],
       "overview": [
         "You need a bounded task run through an existing Antigravity CLI installation and want the parent to observe and control the process. The route checks live model access and permissions, establishes whether any required isolation is available, and supervises an authorized finite child run.",
-        "Tool and path permissions must match the authorized task. Monitoring can detect actions after dispatch but is not proof of an enforced isolation boundary."
+        "Tool and path permissions must match the authorized task. Monitoring can detect actions after dispatch but is not proof of an enforced isolation boundary.",
+        "The complete provider folder is independently usable. Explicit model and effort choices are preserved; only missing fields are completed from its bundled task/model/effort policy, subject to selected-runtime support and caller restrictions."
       ],
-      "position": "Use this for an authorized Antigravity CLI task, not the separate Gemini CLI.",
+      "position": "Use this for an authorized Antigravity CLI task, not the separate Gemini CLI. Headless-models, route-task and the updater are optional siblings, not execution prerequisites.",
       "questions": [
         {
           "question": "Does adding a directory restrict the worker to that directory?",
@@ -1123,6 +1219,14 @@
         {
           "question": "Can this route use Claude instead of Gemini?",
           "answer": "Supported Claude selections through Antigravity require an explicit choice of that family and account route. They use Antigravity tools and its account pool, not native Claude Code permissions or quota guarantees. Check the live model catalog and selected route before launch."
+        },
+        {
+          "question": "Must I install the selector, updater or task assessor?",
+          "answer": "No. Copy the complete provider folder with its required local resources. An unavailable explicit model or missing runtime blocks that route without installing software or choosing a substitute."
+        },
+        {
+          "question": "What if guidance is dated and I did not install the updater?",
+          "answer": "The updater remains optional. The outer parent can recheck decision-relevant primary sources and the current local catalog into session or private evidence, then accept the dated snapshot or report a blocker. Bundled files are not silently rewritten. Historical runtime age alone is not a guidance reminder, and its dates and gaps remain visible."
         }
       ],
       "working": [
@@ -1141,6 +1245,7 @@
       ],
       "example": "/headless-grok Inspect the error-handling paths in this module using my selected Grok login and model, with a finite deadline and no unapproved writes.",
       "steps": [
+        "Use only this provider’s bundled selection guidance and relevant runtime checks; preserve explicit fields and do not probe unrelated providers.",
         "Check route-variable presence and scope without revealing or clearing values; unexpected routing stops the dependent run.",
         "Check installed CLI, authentication and model access.",
         "Choose a minimal approved tool and path scope; Windows containment is unestablished, so stop if enforced read-only or exact isolation is required without independent proof.",
@@ -1161,13 +1266,16 @@
         "skills/headless-grok/references/freshness.md",
         "skills/headless-grok/references/model-state.json",
         "skills/headless-grok/references/lean-run.md",
-        "skills/headless-grok/profiles/lean-text.md"
+        "skills/headless-grok/profiles/lean-text.md",
+        "skills/headless-grok/references/model-selection.md",
+        "skills/headless-grok/scripts/check-model-freshness.mjs"
       ],
       "overview": [
         "You want Grok Build to handle a focused task through its CLI, with the selected identity and permissions preserved. The skill checks the current host and CLI, records the exact task and cost route, and starts an owned process that can be monitored and stopped.",
-        "A literal-text profile can reduce exposed tools when verified on the current version, but observed tool absence is not proof of operating-system containment. Capture both streams, inspect actions and terminal output, and independently verify the result and stopped state."
+        "A literal-text profile can reduce exposed tools when verified on the current version, but observed tool absence is not proof of operating-system containment. Capture both streams, inspect actions and terminal output, and independently verify the result and stopped state.",
+        "The complete provider folder is independently usable. Explicit model and effort choices are preserved; only missing fields are completed from its bundled task/model/effort policy, subject to selected-runtime support and caller restrictions."
       ],
-      "position": "Use headless-grok for a supervised Grok Build CLI task. Setup and login are separate workflows; headless-usage addresses current quota where an observable surface exists.",
+      "position": "Use headless-grok for a supervised Grok Build CLI task. Setup and login are separate workflows; headless-usage addresses current quota where an observable surface exists. Headless-models, route-task and the updater are optional siblings, not execution prerequisites.",
       "questions": [
         {
           "question": "Does a consumer subscription establish API credits?",
@@ -1176,6 +1284,14 @@
         {
           "question": "Can a zero exit code establish task correctness or cleanup?",
           "answer": "No. Check the complete terminal result, observed actions, requested artifact and process-tree stopped state independently."
+        },
+        {
+          "question": "Must I install the selector, updater or task assessor?",
+          "answer": "No. Copy the complete provider folder with its required local resources. An unavailable explicit model or missing runtime blocks that route without installing software or choosing a substitute."
+        },
+        {
+          "question": "What if guidance is dated and I did not install the updater?",
+          "answer": "The updater remains optional. The outer parent can recheck decision-relevant primary sources and the current local catalog into session or private evidence, then accept the dated snapshot or report a blocker. Bundled files are not silently rewritten. Historical runtime age alone is not a guidance reminder, and its dates and gaps remain visible."
         }
       ],
       "working": [
@@ -1184,7 +1300,7 @@
       ]
     },
     "headless-models": {
-      "summary": "Select a headless model using capability, cost and availability evidence.",
+      "summary": "Compare models and effort using shared task-fit evidence, with execution access checked separately.",
       "when": [
         "Compare providers for a task",
         "Choose a model and effort"
@@ -1194,11 +1310,10 @@
       ],
       "example": "/headless-models Compare locally available models for a read-only review of this package within my stated time and quota limits.",
       "steps": [
-        "Define output needs and constraints",
-        "Check current provider evidence and local availability separately",
-        "Compare suitable choices and disclose cost uncertainty",
-        "Recommend a supported route without changing the caller's selection",
-        "Preserve dated login ordering and use live discovery for current access; no historical observation proves present entitlement."
+        "Establish output requirements and caller constraints, preserving explicit model and effort fields.",
+        "Read the dated task-fit evidence and resolve the applicable freshness decision.",
+        "For advisory comparison, label unobserved availability unknown; check only relevant runtimes before an execution claim.",
+        "Recommend a conditional or executable setup with evidence dates, cost basis and gaps; never dispatch or change settings."
       ],
       "delegation": {
         "mode": "not-prescribed",
@@ -1214,14 +1329,22 @@
         "skills/headless-models/references/model-state.json"
       ],
       "overview": [
-        "You need a model for a task, but a benchmark ranking does not establish runtime access or workload cost. Headless-models filters by output, tools, privacy, budget and latency, then compares dated performance evidence with current availability.",
+        "You need a task-fit comparison across models, providers or a supplied native roster. Headless-models owns the maintained matrix and compares dated evidence with output, tool, privacy, budget and latency requirements. Advisory comparison can proceed when local command-line tools are absent; execution stays unknown until checked.",
         "Benchmark cost, API pricing and subscription quota are distinct. Coding results inform comparable coding work, not prose or research accuracy; an unmeasured task family stays unmeasured."
       ],
-      "position": "Use it to recommend a setup. The updater owns a separate refresh, and each provider skill owns execution details.",
+      "position": "Use this optional read-only comparison view. Complete provider skills consume their own bundled projections without invoking it; the updater separately maintains those projections.",
       "questions": [
         {
           "question": "Does a listed model have proven inference access?",
           "answer": "No. Catalog visibility, entitlement and successful execution are distinct observations."
+        },
+        {
+          "question": "Can I compare models without a local CLI?",
+          "answer": "Yes. Use dated evidence or a supplied native roster and mark local execution unknown or unavailable. Do not invent access, install a CLI or require unrelated providers."
+        },
+        {
+          "question": "Does an old runtime trial force a model-guidance refresh?",
+          "answer": "Not by age alone. Runtime observations remain dated historical evidence; missing, invalid, failed or invalidated evidence still raises a reminder. Guidance sources retain the configured age reminder."
         }
       ],
       "working": [
@@ -1245,7 +1368,9 @@
         "Projection counts derive from the owner’s current asset and consumer arrays.",
         "The explicit update request authorizes that scope; new installations require a separate request.",
         "Update dated records, project them to registered headless consumers, and refresh the selected established installations through verified installers while retaining preimages.",
-        "Verify source and installed parity and report gaps."
+        "Verify source and installed parity and report gaps.",
+        "Preserve standalone provider behavior, caller constraints and explicit-field precedence when projecting shared guidance.",
+        "Keep runtime observations separate from document/catalog freshness. Refresh their dates only from separately authorized, directly verified matching trials; otherwise retain their dates and gaps."
       ],
       "delegation": {
         "mode": "not-prescribed",
@@ -1257,10 +1382,11 @@
         "skills/headless-update-models/protocol.yon",
         "skills/headless-update-models/references/installation.md",
         "skills/headless-update-models/references/refresh.md",
-        "skills/headless-update-models/references/access.md"
+        "skills/headless-update-models/references/access.md",
+        "skills/headless-update-models/references/acceptance.md"
       ],
       "overview": [
-        "The headless model guide may be based on dated prices or model availability. An explicit refresh gathers current primary evidence, updates the canonical selection data and projects it to its supported consumers with per-source dates.",
+        "The headless model guide may be based on dated prices or model availability. An explicit refresh gathers current primary evidence, updates the canonical selection data and projects it to its supported consumers with per-source dates. Maintain one task/model/effort policy and project it into independently usable provider folders; updating the evidence never makes route-task or the selector mandatory for execution.",
         "Existing installed copies are refreshed only within the verified established cohort, with retained preimages and parity checks. A new installation is a separate request."
       ],
       "position": "Use this to refresh model guidance; live quota and usage questions belong to the usage workflow.",
@@ -1272,6 +1398,10 @@
         {
           "question": "What if only some sources can be checked?",
           "answer": "Record each attempt and gap separately. Advance the last successful verification time only for sources actually checked, and report partial coverage."
+        },
+        {
+          "question": "Does a guidance refresh automatically run acceptance models?",
+          "answer": "No. Bounded standalone and native inference checks need explicit authorization. Their reusable cases distinguish decision reasoning, actual reads, refusals and unobserved identity."
         }
       ],
       "working": [
@@ -1290,6 +1420,7 @@
       ],
       "example": "/headless-usage Show the current Codex and Claude quota windows and reset times; label unavailable or cached readings.",
       "steps": [
+        "Scope access discovery to the providers requested for this quota query; shared access guidance does not require unrelated routes.",
         "Discover available authenticated usage surfaces without inference or credential-store access.",
         "Prefer the Codex desktop usage tool when available; otherwise use the Windows direct reader for Codex. Use that reader for Antigravity on Windows, or verified native surfaces on other platforms; report unavailable routes.",
         "For Claude or Grok, inspect an existing usage surface or use a bounded supervised terminal session; Grok startup hooks and MCP integrations may run.",
@@ -3473,43 +3604,48 @@
       ]
     },
     "route-task": {
-      "summary": "Recommends task capability and effort routing using an experimental rubric.",
+      "summary": "Optionally assess task requirements and planning needs with an experimental rubric.",
       "when": [
-        "You are sizing a task for dispatch.",
-        "You need to decide whether design remains open."
+        "You explicitly request task scoring or a task-requirements assessment.",
+        "You want to examine unresolved design and verification needs."
       ],
       "avoid": [
-        "You need a budget gate or worker-isolation decision."
+        "You need model or effort selection, provider execution, a budget gate or an isolation decision.",
+        "Routine dispatch where no task assessment was requested."
       ],
       "example": "/route-task Size this database migration using the specification, affected components and required verification; state whether design is still open.",
       "steps": [
-        "Score five task properties using evidence.",
-        "Explain drivers and derive capability and volume.",
-        "Report the plan gate and resolve against the live runtime roster.",
-        "Treat the recommendation as advisory.",
-        "Use the defined local inline card when no configured sink exists, including did-not-use decisions and unknown observations."
+        "Describe task requirements, uncertainty, verification and assurance needs from evidence.",
+        "If useful, compute the experimental axes and tuple without translating them into model or effort controls.",
+        "Return the independent design-open planning signal and unknowns.",
+        "Report inline; use a configured research sink only when authorized for this assessment."
       ],
       "delegation": {
         "mode": "not-prescribed",
         "detail": "The rubric recommends but does not dispatch."
       },
-      "outputs": "An advisory routing record and plan-gate result.",
+      "outputs": "An evidence-based task assessment, assurance needs, planning signal and optional experimental tuple.",
       "sources": [
         "skills/route-task/SKILL.md"
       ],
       "overview": [
-        "You are sizing a task and need a reasoned capability recommendation before dispatch. Route-task scores scope, coupling, risk, uncertainty and verification, then derives an advisory capability band, effort volume and separate plan gate.",
-        "The rubric is experimental. It resolves bands against the live runtime roster, records drivers and actual resolution, and falls back to the session model when the roster is ambiguous. The score does not authorize dispatch or spending."
+        "Route-task is an explicitly requested experimental assessment of task requirements, scope, coupling, risk, uncertainty and verification. It can retain an uncalibrated numerical research record and a separate planning signal.",
+        "It does not select models or effort, resolve a live roster, dispatch work, or run automatically before other skills. Provider skills make their own bounded selections; headless-models is an optional comparison owner."
       ],
-      "position": "Use it for advisory task sizing. Caller-options handles venue and isolation; budget-check assesses a pre-wave usage boundary.",
+      "position": "Use this optional assessor when you explicitly want task assessment. Model choice belongs to the selected provider skill or headless-models; execution does not depend on route-task.",
       "questions": [
         {
           "question": "Does a high score automatically require a plan?",
           "answer": "No. The plan gate depends on unresolved design or a plan requirement, independently of the score."
+        },
+        {
+          "question": "Do headless skills need this assessor?",
+          "answer": "No. Each complete provider folder uses its bundled guidance without route-task, the selector or the updater."
         }
       ],
       "working": [
-        "The routing record contains evidence-based axis drivers, derived tuple, plan-gate result and actual runtime resolution or unknown."
+        "The response explains task requirements and unknowns without selecting a model, effort, venue or paid route.",
+        "No assessment or logging is imposed on unrelated work."
       ]
     },
     "self-improve": {
@@ -4169,6 +4305,13 @@
     "skills/agent-mailbox/SKILL.md": "bdb66f3fa805569813f387e52795826e6cd4e227b0341c90f32bd96316c9a26e",
     "skills/agent-output/SKILL.md": "df8fcb2ccbe25ad60de75a1933c611fef2af10c9867ebe732a9d836e7af4b341",
     "skills/ask-gate/SKILL.md": "218ae6d51169418bb4c5d71fddab3aa3b7af57227993eafb130957e69c70ce21",
+    "skills/audit-code-comments/SKILL.md": "642114b7ff0c686a8354f3709c4821829fd995ea3f2ccb7200442e50c308790d",
+    "skills/audit-code-comments/references/classify.md": "41928b0f4d21f2ad0ba2c49ef3b8608d0d9603ef56c53509a03fab76eb0733b4",
+    "skills/audit-code-comments/references/destinations.md": "f8685d1ec94e3fdb6165573b0bf3d41fcdd973ec54cc83b23d731b31e952d827",
+    "skills/audit-code-comments/references/field-notes.md": "f8f415000754df8564434eab81ff1c047af369021912bd408451aa93c52d8139",
+    "skills/audit-code-comments/references/parsing.md": "dc4d52a88f50c964054c4771c1c67e1d751a2db1f83c6cdea088aff3874630ee",
+    "skills/audit-code-comments/references/protected-comments.md": "b4c70bba5f86d8da7f6be3baeb1503062a31e5a6d0fb4464cb12d0c7c585c736",
+    "skills/audit-code-comments/references/ratchet.md": "cb10c76f54e317d3c3b9257e9710734db002d495be0bab9248239296012ab652",
     "skills/audit-coupled-constant/SKILL.md": "a6da87dac5da4c3129fafb3f97c1b1b432bd107039df9688c5e73969e462756d",
     "skills/budget-check/SKILL.md": "2a289beaccd262371743e3bf93520f95010e1bda3158145cf7763eedba027012",
     "skills/caller-options/SKILL.md": "18fde66d891be2851771b18f477b3e1903000b58584d784a33debbfb5c1bdea7",
@@ -4186,12 +4329,12 @@
     "skills/github-sync/protocol.yon": "481762fcce89805f8abf193fab33b4747c5ab3d3bccebc2dafd3261345e4b565",
     "skills/handoff/SKILL.md": "fe8411cfe05631fbe4c985978b705ee63e189ae0a70b3f51ef2e1e8e7bcd4a7b",
     "skills/handoff-execute/SKILL.md": "f3f90994c57c252bea761236179a5fa1b18e0202b7d496c625c9a9c48af0c58f",
-    "skills/headless-claude/SKILL.md": "4bef6c084e51e1be3f288013101303d8fcff94975d893a28b5b7afb464ab0dcd",
-    "skills/headless-codex/SKILL.md": "40ccc7d2eec7f0140ba81eecc8acc7a06d94597200e408338695fcfbe19e956a",
-    "skills/headless-gemini/SKILL.md": "a7529f6a2a9fb4341e30af5a9e90771b1e62cdcd2a0fbb83affb3461c398f7f5",
-    "skills/headless-grok/SKILL.md": "dcaf25b03c01d0e4c72da34ead2cb77c4b9d40d5357390de38b5b97b243f222b",
-    "skills/headless-models/SKILL.md": "646d2d8c262af9b240289866c76efb8ffe7824b3a799afdbf1c965c15aac5f54",
-    "skills/headless-update-models/SKILL.md": "d05eda99cfe42f246abefb81f85073a079297208d51231ed0aba68482fd82440",
+    "skills/headless-claude/SKILL.md": "943be653e794971c4ad7de3b1dcb5cdb51e23a6cb6a8855e29785b0418990e5f",
+    "skills/headless-codex/SKILL.md": "bbac102e960519e6c891002a8484142622c69c158378ff72488aebebd4fcc419",
+    "skills/headless-gemini/SKILL.md": "b64071dd22ea0b86953dbbbb677923db226396a9366b83aef7add3b974ecd7cf",
+    "skills/headless-grok/SKILL.md": "b276868cb8d400d5aae16c56fb51488d29ee70a5e0852dab85a5e24ba3c66b0d",
+    "skills/headless-models/SKILL.md": "289bc62054ad8b569c989fb821fddf9ac8b22090bef408957a3b3f9c101d4e50",
+    "skills/headless-update-models/SKILL.md": "c42a228d9570ac2a9f115fc6d79c0a3a55ebd8cc1d707595933d354f5b446724",
     "skills/headless-usage/SKILL.md": "f97ee844e580e6f154060f2f9671dcceb4e73193462f49e0444c0428578b3c8a",
     "skills/human-draw/SKILL.md": "18ca2cf15072a436d07ba59fed8a19f52d4193812c5554312d27da005ae19d96",
     "skills/human-draw/references/human-contract.md": "35106e2c60bad15d2c3ab43a38492203a1496b36ca7349562af5a1a7216afb62",
@@ -4260,7 +4403,7 @@
     "skills/prime-sweep/SKILL.md": "135540ca8a7c22a2f3f57056d8575b54a5fcfcf3c2a82dfe9639f00bb166b27b",
     "skills/prose-audit/SKILL.md": "efeba36ea13da91ad48338315d14a428396cf8c89716029ce311878f6fa2c943",
     "skills/reflect/SKILL.md": "a107909c302d9d7da1ab3996b9a4a34ea4fd13f49738df4da1cc0c3d7588b023",
-    "skills/route-task/SKILL.md": "41486429f4f69a567b20633d7391d187216c1491342505559969adc3db491499",
+    "skills/route-task/SKILL.md": "5a1736999b36e962424136f34622f47060a0068882a9ccb1413c16428a01b84e",
     "skills/self-improve/SKILL.md": "58cac5fe1cfb07f127a39ca2d5e65350aabfc6387565f0c9426f04f8d902a2a1",
     "skills/skill-library-creator/SKILL.md": "88c5221387261cba0107069e6e5a73df0864a85a1715bc2b1e1101fcb9075bab",
     "skills/skill-library-creator/references/create-library.md": "3422ef12492e2f7cf9987de2327a8784d7f79674b7a1ee8004643b054bc1fce1",
@@ -4291,12 +4434,12 @@
     "skills/extract-signal/protocol.yon": "4fdda6ee17faf48e98b72bb18869e5e575d21e89d2ad9a142aabc1a3da438221",
     "skills/handoff/protocol.yon": "75ff0910efe5dd5a9e56004e406fd2e663176478ab39219dd84167d50606626a",
     "skills/handoff-execute/protocol.yon": "1919d59f89469a419b21287a7df46c7970c9fb6459190d30f9945c7dfe84955a",
-    "skills/headless-claude/protocol.yon": "d2cb3365996bf33db74a3f3e7a0ad81a423158a0635fdd063c648e2c87c9d491",
-    "skills/headless-codex/protocol.yon": "3cac4584cf993fefe505264888b3c3d08593eac22da037775e303da50f5ac0ab",
-    "skills/headless-gemini/protocol.yon": "43f08518b8f2e4ee8544e4a643afde128bbac359c480ad6b15ab24b4396e8c38",
-    "skills/headless-grok/protocol.yon": "7cdcc78ece2f6ce07eee16f1df6f454c611db1e439446f40e8f6bc6b7979730a",
-    "skills/headless-models/protocol.yon": "401a3faad9a11c433b0000c7b542baad193338b8f7b1e8af5df8e2d0c6cb7159",
-    "skills/headless-update-models/protocol.yon": "2d039a1dd51005c0d85851a2821e666a4015bd637296536563d0f4339a2e5acf",
+    "skills/headless-claude/protocol.yon": "5b97c50c1ef2feaa23d4ebac9c871b971f10e8f8bff997972e3d41532dbfb78c",
+    "skills/headless-codex/protocol.yon": "a3e7cd4d290bed4c48eaafe1f35e8f3c1f011186447c03e65a3669ca2fae8d7c",
+    "skills/headless-gemini/protocol.yon": "f501597e4e3ec36ddc0a797bbd3085a6189e6bb4e715e67374b61c98d0c82c7d",
+    "skills/headless-grok/protocol.yon": "ffc6f22a01418335d54c1a7ffd0f9c1b07313ecb11421463393400a3ffa8c573",
+    "skills/headless-models/protocol.yon": "838587cc46a32dd4f233e98a13f75fa6af299a1df7cef2e317ccfe1a7b853779",
+    "skills/headless-update-models/protocol.yon": "7f6a3fcba9d8a24ec0a5c21153eb820added0b153097c58d545c8fd69d0b2a77",
     "skills/headless-usage/protocol.yon": "b6ce22b8e4a24c93bd4d2edf39665a60afd91a0bdb3d6c6cdee65ad1d787e27e",
     "skills/improve-codebase-architecture/protocol.yon": "f45cb97d83bcaea7670b906c4a9f87ed0d92e12c27b2f05ee218fe4c22383260",
     "skills/investigate/protocol.yon": "d3d94b940742c804000b061daddcb8e09e8553696dd8b0eea125f72ae3bcd633",
@@ -4353,8 +4496,8 @@
     "skills/human-draw/references/examples/small-multiple.md": "c2b6a0758f4497d118ba0f68785b40b70b9031ba47631f94fab84c37c2df9e8d",
     "skills/human-merge/references/examples/museum-archive.md": "0006a423434e4760e3054ffaf89890519b00d81998043f04b935085ecfdea44e",
     "skills/human-rewrite/references/examples/estuary-rewrite.md": "80ec586ecd99d8426e0b51d0287dfd6052935ba32e06cf04e01d307bf88e2b4c",
-    "skills/headless-models/references/selection.md": "1006a8853324dd9a66936a067b651608d3278f61262bfefbe95eec7ae0c1a858",
-    "skills/headless-update-models/references/refresh.md": "96b79429704a66f9c6df124561208484f47c60d339e6d070164c8d69717425c2",
+    "skills/headless-models/references/selection.md": "5bcc7c566bea96b91fcb656a09d986f5c31fa9c66a401220b4418cfe22aea4fc",
+    "skills/headless-update-models/references/refresh.md": "7dca8d4568b5860b260ba0b71c16298eadc1cb62767a43aa5baee17abd5eac6e",
     "skills/orient-gaps/references/orient-spec/examples/orient-record.example.yon": "e6f86a5811422169ce05094b990e265bb6d6df9d0b46eb2aa10412540ab32f2b",
     "skills/orient-map/references/orient-spec/examples/orient-record.example.yon": "834dc172997f1013e655d3e1c25faec92d5b995dc461a0ae33e22b41d1163807",
     "skills/orient-roadmap/references/orient-spec/examples/orient-record.example.yon": "e58a1c3f30b58d445ad7ce8b80d63dad46f471aa25fa4871b8633443f50f3d32",
@@ -4376,15 +4519,15 @@
     "skills/yon-write/references/generation-guide.md": "17fa3d0e8cfe9b6ec47eb36eac4e1b3236d573130e2a62ba5bc8c1b7e306bc2f",
     "skills/yon-read/references/tag-registry.md": "7710527879b2515e016d511af7f773f9e384247bd21375454ff997b23b8f1ecc",
     "skills/yon-read/references/read-card.txt": "e7827ee928ee4c3fceb73c29edd0c9d0a00edadddfa6df1cd6da263089193949",
-    "skills/headless-gemini/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-gemini/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/headless-gemini/references/run-contract.md": "8bc8a53dbb85fcdd21a974d907619f45819adebeb39a55ce73bd8f157906c28d",
-    "skills/headless-gemini/references/freshness.md": "c94d0159973e79eb63d6ae1565d2786912d490ef32481057928ff08a6f975aba",
-    "skills/headless-update-models/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-gemini/references/freshness.md": "421c0b8e249559d8fd14a8f602ec3b1773fbc8fed01713f88cc3e60aac090961",
+    "skills/headless-update-models/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/implement-task/SKILL.md": "08d9ad9e62b29e2cff1e1fe0df1551b36612d708cead4c6c132dc14b12ca19e7",
     "skills/prose-audit/references/pattern-catalog.md": "a34a787946651ed19efb496cbd6044544f3c66900efb41f5e566dd23e52dd591",
     "skills/prose-audit/references/pattern-index.md": "56c9ab6898c8074a2305bf4c2a77947b10e90bba33416b8ab002c77950deca16",
     "skills/caller-options/references/OPT-IN-BLOCK.md": "01e42a588d33454ef35341dfe4d42fe14db91de2014710e9ea5e4434eb3f568d",
-    "skills/headless-claude/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-claude/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/headless-claude/references/run-contract.md": "8bc8a53dbb85fcdd21a974d907619f45819adebeb39a55ce73bd8f157906c28d",
     "skills/headless-claude/references/permissions.md": "2e87098afb7fba5489bb8709d9840e96c6a49ff931afaf854c917098ea7a8779",
     "skills/headless-claude/references/process-supervision.md": "cf0b2f1f7fab72b944613b69714ad93dcdc0924d99b2e2cd2c72167d22c52718",
@@ -4396,31 +4539,43 @@
     "skills/write-copy-event-video/examples/fictional-workshop.md": "7d11fc9634aa15478b514f17ad9cdab3e1a5325bcabe49c409fb46bbb52411f4",
     "skills/write-copy-event-video/references/evaluation-cases.md": "62a6f5b838ce2112d76bfb24967c91e574e485e14689b582670921887dd8428b",
     "skills/diff-recap/references/render-face-contract.md": "90f76823b423afe0bc451da0a849d4b3543f9fc34328504ddc5f54e13a12561f",
-    "skills/headless-grok/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-grok/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/headless-grok/references/run-contract.md": "8bc8a53dbb85fcdd21a974d907619f45819adebeb39a55ce73bd8f157906c28d",
-    "skills/headless-grok/references/freshness.md": "c94d0159973e79eb63d6ae1565d2786912d490ef32481057928ff08a6f975aba",
-    "skills/headless-grok/references/model-state.json": "1c942fe0dd13d9dcc2ecf83b77fd5fc45f439be2fa106cdde1bb4b3314856322",
+    "skills/headless-grok/references/freshness.md": "421c0b8e249559d8fd14a8f602ec3b1773fbc8fed01713f88cc3e60aac090961",
+    "skills/headless-grok/references/model-state.json": "a9e09f0f3f2955ced2f48cbdfc71a8a455d1a14b05134e44fed57f0e179a7d73",
     "skills/headless-grok/references/lean-run.md": "09d7b985e7f2789ed4791ea957beb5f22e83978cc766bc0500d36fcc3041fd9f",
     "skills/headless-grok/profiles/lean-text.md": "3fcd50b64b4b48fd351ad09bf6fac593a589e8c993a5875fcc61716b4603c885",
     "skills/orient-roadmap/references/orient-spec/family-behaviors.md": "f33fd015c25a646cb928d4c4c24ae0fcec6fdd421703c65b897cabf339d0caab",
     "skills/synthesize/references/grammar.md": "6d40e56abe416760160b9b3659ac4c984f9f834e185fd4add2e6f2ca581a0130",
     "skills/update-open-skills/SKILL.md": "80b63796cb2da6e7cdf2eb7a6ebaaa14e95323ffa5b5a75671844503061ef145",
     "skills/headless-usage/references/providers.md": "af24e9a97208e01363120f3ad8cb2b9bd93e1a15f674b595c548837debb65320",
-    "skills/headless-usage/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-usage/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/headless-usage/references/grok-interactive.md": "b1b706ad48f7c8c5762141625a636e157465a3fae756c3e69014102e0eb7149a",
     "skills/insight-root-cause/references/competing-hypotheses.md": "28dea41cb7046748af306a4c2c332d7dd6039671382aecedeceab58b5abd48fe",
     "skills/map-rules/references/scope.md": "7df24c86237b8a7e368137f44a96c754d217ea0aa0a2b5a3b496939463fa2895",
     "skills/insight-adversarial/personas/roster.md": "04ce04a366d935a81bcebc86ca933d9baf2b4e09f552c0edd81b297076366e65",
-    "skills/headless-codex/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
+    "skills/headless-codex/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
     "skills/headless-codex/references/run-contract.md": "8bc8a53dbb85fcdd21a974d907619f45819adebeb39a55ce73bd8f157906c28d",
-    "skills/headless-codex/references/model-selection.md": "1006a8853324dd9a66936a067b651608d3278f61262bfefbe95eec7ae0c1a858",
-    "skills/headless-models/references/access.md": "7d87586250b4b0364bb01bc6046c78deb3016833b73041ad3e91ecfe221f7d2f",
-    "skills/headless-models/references/freshness.md": "c94d0159973e79eb63d6ae1565d2786912d490ef32481057928ff08a6f975aba",
-    "skills/headless-models/references/model-state.json": "1c942fe0dd13d9dcc2ecf83b77fd5fc45f439be2fa106cdde1bb4b3314856322",
+    "skills/headless-codex/references/model-selection.md": "5bcc7c566bea96b91fcb656a09d986f5c31fa9c66a401220b4418cfe22aea4fc",
+    "skills/headless-models/references/access.md": "fb5659e0779735c67d61d5b646f4b45a558fed175f73a0fafd52e324858bce2d",
+    "skills/headless-models/references/freshness.md": "421c0b8e249559d8fd14a8f602ec3b1773fbc8fed01713f88cc3e60aac090961",
+    "skills/headless-models/references/model-state.json": "a9e09f0f3f2955ced2f48cbdfc71a8a455d1a14b05134e44fed57f0e179a7d73",
     "skills/orient-gaps/references/orient-spec/family-behaviors.md": "f33fd015c25a646cb928d4c4c24ae0fcec6fdd421703c65b897cabf339d0caab",
     "skills/orient-status/references/orient-spec/family-behaviors.md": "f33fd015c25a646cb928d4c4c24ae0fcec6fdd421703c65b897cabf339d0caab",
     "skills/update-open-skills/references/methods.md": "5c7f554258f1ca0a650904477949b4d467caa672dd2eba1d5fee3e4b15439bec",
     "skills/headless-gemini/references/claude-models.md": "470ab704d61df641523620ad3fd19dabcbe3bb7b087847c3b8f1e7f0e71c6401",
-    "skills/headless-claude/references/freshness.md": "c94d0159973e79eb63d6ae1565d2786912d490ef32481057928ff08a6f975aba"
+    "skills/headless-claude/references/freshness.md": "421c0b8e249559d8fd14a8f602ec3b1773fbc8fed01713f88cc3e60aac090961",
+    "skills/headless-claude/references/model-selection.md": "5bcc7c566bea96b91fcb656a09d986f5c31fa9c66a401220b4418cfe22aea4fc",
+    "skills/headless-gemini/references/model-selection.md": "5bcc7c566bea96b91fcb656a09d986f5c31fa9c66a401220b4418cfe22aea4fc",
+    "skills/headless-grok/references/model-selection.md": "5bcc7c566bea96b91fcb656a09d986f5c31fa9c66a401220b4418cfe22aea4fc",
+    "skills/headless-codex/references/freshness.md": "421c0b8e249559d8fd14a8f602ec3b1773fbc8fed01713f88cc3e60aac090961",
+    "skills/headless-codex/references/model-state.json": "a9e09f0f3f2955ced2f48cbdfc71a8a455d1a14b05134e44fed57f0e179a7d73",
+    "skills/headless-codex/scripts/check-model-freshness.mjs": "a27ef045bc2530d8523825c0a16b12c1f44ea574c6e6eaeeb93a8294bf3e473b",
+    "skills/headless-claude/references/model-state.json": "a9e09f0f3f2955ced2f48cbdfc71a8a455d1a14b05134e44fed57f0e179a7d73",
+    "skills/headless-claude/scripts/check-model-freshness.mjs": "a27ef045bc2530d8523825c0a16b12c1f44ea574c6e6eaeeb93a8294bf3e473b",
+    "skills/headless-gemini/references/model-state.json": "a9e09f0f3f2955ced2f48cbdfc71a8a455d1a14b05134e44fed57f0e179a7d73",
+    "skills/headless-gemini/scripts/check-model-freshness.mjs": "a27ef045bc2530d8523825c0a16b12c1f44ea574c6e6eaeeb93a8294bf3e473b",
+    "skills/headless-grok/scripts/check-model-freshness.mjs": "a27ef045bc2530d8523825c0a16b12c1f44ea574c6e6eaeeb93a8294bf3e473b",
+    "skills/headless-update-models/references/acceptance.md": "a0f356fe30a1eae1b0172467048e704279ce56fa9f5fa6e4ab22fd46d2604917"
   }
 }

@@ -1,9 +1,9 @@
 {
   "name": "open-skills",
-  "version": "3.1.2",
+  "version": "4.0.0",
   "homepage": "https://allemaar.com",
   "repository": "https://github.com/allemaar/open-skills",
-  "generated": "2026-11-13",
+  "generated": "2026-12-01",
   "generator": "tools/spine.mjs",
   "license": "Apache-2.0",
   "attribution": "open-skills is a personal project by Alexandru Mares (allemaar.com), separate from the YounndAI™ product portfolio. Apache-2.0. YON (YounndAI Object Notation™), Lyt (Link Your Think™), and YounndAI™ are trademarks of MARLINK TRADING SRL.",
@@ -152,7 +152,7 @@
       ]
     }
   ],
-  "count": 92,
+  "count": 93,
   "dualDoc": 54,
   "install": "Resolve requiresSkills recursively and install dependencies first. Then copy the requested skill folder into your runtime skills dir (copy-default, not symlink) and validate its protocol.yon with @younndai/yon-parser@2. See llms.txt for the agent recipe.",
   "skills": [
@@ -460,6 +460,92 @@
       "steps": 0,
       "install": {
         "copy": "cp -r skills/ask-me <skills-dir>/ask-me",
+        "validate": null
+      },
+      "license": "Apache-2.0",
+      "attribution": "open-skills is a personal project by Alexandru Mares (allemaar.com), separate from the YounndAI™ product portfolio. Apache-2.0. YON (YounndAI Object Notation™), Lyt (Link Your Think™), and YounndAI™ are trademarks of MARLINK TRADING SRL."
+    },
+    {
+      "name": "audit-code-comments",
+      "family": "code-architecture",
+      "familyLabel": "Code & architecture",
+      "description": "Inventory the code comments in a repository, classify each one against the code it sits beside (tautology, stale, excuse, decision, keep, uncertain), then report, prune or strictly migrate them: delete noise, turn excuse comments into issue drafts, move decisions into ADRs, and optionally lock the result with a per-file comment ratchet. Edits go through a real parser with a token guard. Scales from a small module to a large repo with a pilot batch, path stages and budget gates. Trigger on /audit-code-comments, \"audit the comments in this repo\", \"clean up code comments\", \"move comments to ADRs\", \"turn TODO comments into issues\", \"add a comment ratchet\". Not for reviewing a diff for bugs (use /cold-review), not for prose in docs (use /prose-audit), not for duplicated constants (use /audit-coupled-constant).",
+      "visibility": "public",
+      "triggers": [
+        "/audit-code-comments",
+        "audit the comments in this repo",
+        "clean up code comments",
+        "move comments to ADRs",
+        "turn TODO comments into issues",
+        "add a comment ratchet"
+      ],
+      "requiresSkills": [],
+      "nextSkills": [
+        {
+          "skill": "cold-review",
+          "phrase": "/cold-review",
+          "why": "Review the issue drafts and ADR entries before anything is filed or merged."
+        },
+        {
+          "skill": "insight-cross-examine",
+          "phrase": "/insight-cross-examine",
+          "why": "Settle the mode and the comment policy when the repository's owners disagree."
+        }
+      ],
+      "companions": [
+        {
+          "path": "references/classify.md",
+          "optional": false,
+          "why": "Category definitions, evidence rules and the worker brief used in every mode."
+        },
+        {
+          "path": "references/protected-comments.md",
+          "optional": false,
+          "why": "Comments that code or tools read; never removed by any mode."
+        },
+        {
+          "path": "references/parsing.md",
+          "optional": false,
+          "why": "How comments are listed and removed per language, and which languages are report-only."
+        },
+        {
+          "path": "references/destinations.md",
+          "optional": false,
+          "why": "How decisions become ADR entries and excuses become issues, with validation and publish-safety checks."
+        },
+        {
+          "path": "references/ratchet.md",
+          "optional": false,
+          "why": "Installing, configuring and maintaining the comment ratchet."
+        },
+        {
+          "path": "references/field-notes.md",
+          "optional": true,
+          "why": "Failures seen in real runs, prior art and how this skill differs."
+        },
+        {
+          "path": "scripts/comment-ratchet.mjs",
+          "optional": false,
+          "why": "Per-file comment counter and ratchet for JavaScript and TypeScript, with a scanner self-test."
+        },
+        {
+          "path": "scripts/comment-spans.mjs",
+          "optional": false,
+          "why": "Lists comment spans and removes them through the TypeScript parser with a token guard."
+        },
+        {
+          "path": "scripts/py_comment_spans.py",
+          "optional": false,
+          "why": "Lists and removes Python '#' comments through tokenize with a token guard."
+        }
+      ],
+      "hasProtocol": false,
+      "profile": null,
+      "gates": [],
+      "rules": [],
+      "steps": 0,
+      "install": {
+        "copy": "cp -r skills/audit-code-comments <skills-dir>/audit-code-comments",
         "validate": null
       },
       "license": "Apache-2.0",
@@ -1438,6 +1524,7 @@
         "completion=WARN"
       ],
       "rules": [
+        "task-policy=MUST",
         "no-direct-api=MUST_NOT",
         "explicit-scope=MUST",
         "parent-contract=MUST",
@@ -1461,6 +1548,7 @@
         "bare=MUST_NOT",
         "auth-secret=MUST_NOT",
         "effort=MUST",
+        "role-brief=MUST",
         "web-exposure=MUST",
         "web-authorization=MUST",
         "incomplete=MUST",
@@ -1497,6 +1585,7 @@
         "result=ABORT"
       ],
       "rules": [
+        "task-policy=MUST",
         "auth=MUST_NOT",
         "advisory=MUST",
         "scope=MUST",
@@ -1553,6 +1642,7 @@
         "complete=ABORT"
       ],
       "rules": [
+        "task-policy=MUST",
         "identity=MUST",
         "authority=MUST_NOT",
         "scope=MUST",
@@ -1617,7 +1707,8 @@
         "acceptance=MUST",
         "cost=MUST",
         "session-usage=MUST",
-        "access-contract=MUST"
+        "access-contract=MUST",
+        "task-policy=MUST"
       ],
       "steps": 6,
       "install": {
@@ -1631,7 +1722,7 @@
       "name": "headless-models",
       "family": "orchestration",
       "familyLabel": "Orchestration & dispatch",
-      "description": "Compare providers, models and effort against task quality, cost, latency and local availability. Trigger on /headless-models, \"which model should I use\", or \"update all model maps\". Read-only selection. Use headless-update-models to refresh the family.",
+      "description": "Compare providers, models and effort against task quality, cost, latency and local availability. Trigger on /headless-models, \"which model should I use\", or \"compare models and effort\". Read-only selection. Use headless-update-models to refresh the family.",
       "visibility": "public",
       "triggers": [
         "/headless-models",
@@ -1694,7 +1785,8 @@
         "usage-maintenance=MUST",
         "access-contract=MUST",
         "source-unavailable=MUST",
-        "process-assets=MUST"
+        "process-assets=MUST",
+        "acceptance-scope=MUST"
       ],
       "steps": 6,
       "install": {
@@ -4177,14 +4269,11 @@
       "name": "route-task",
       "family": "orchestration",
       "familyLabel": "Orchestration & dispatch",
-      "description": "EXPERIMENTAL capability-routing rubric — score a task on five task-readable axes (Risk, Uncertainty, Scope, Coupling, Verification) to derive WHO should execute (capability band 0–3) and HOW HARD they should try (volume 0–24), plus an evidence-derived plan gate. Recommends, never mandates; bands name ladder positions, never models, self-resolved from the runtime's own live roster; any doubt means session model. Trigger when the user runs /route-task, asks \"which model should handle this\", \"how should I route this task\", \"score this task\", or before dispatching workers, sizing workflow model/effort options, or deciding whether a plan phase precedes build. Not /plan-create (builds the plan itself), /caller-options (venue/isolation choice — capability does not determine isolation), or /budget-check (spend governance).",
+      "description": "EXPERIMENTAL optional task assessment. Use /route-task or an explicit request to score task requirements and an evidence-derived planning signal. The uncalibrated rubric is advisory and does not select or dispatch a model. Model comparison belongs to headless-models; venue and budget remain separate.",
       "visibility": "public",
       "triggers": [
         "/route-task",
-        "which model should handle this",
-        "how should I route this task",
-        "score this task",
-        "capability band"
+        "score this task"
       ],
       "requiresSkills": [],
       "nextSkills": [

@@ -109,6 +109,7 @@
     {
       "title": "Code & architecture",
       "skills": [
+        "audit-code-comments",
         "audit-coupled-constant",
         "build-prototype",
         "debug-task",

@@ -9,7 +9,7 @@
 <p align="center">
   <strong>open-skills</strong><br />
   The skills I use with AI agents for planning, coding, review and writing.<br />
-  All 92 are readable Markdown; 54 also carry a declarative <strong>YON (YounndAI Object Notation™)</strong> protocol.<br />
+  All 93 are readable Markdown; 54 also carry a declarative <strong>YON (YounndAI Object Notation™)</strong> protocol.<br />
   <em>Read before you trust.</em>
 </p>
 
@@ -116,6 +116,8 @@ For example:
 
 Review findings still need checking against the source. A good report, a valid protocol and a passing test each provide different evidence.
 
+When the comments themselves need attention, [audit-code-comments](docs/skills/audit-code-comments.md) judges each one beside its code before anything changes. Report mode edits nothing; pruning, ADR migration and a comment ratchet each need an explicit choice.
+
 <a id="human-output"></a>
 
 ### Give the writing the same care as the work
@@ -148,7 +150,7 @@ This describes my current use. It does not promise that every host can wake a st
 
 Start with the [skill](skills/agent-mailbox/SKILL.md). Its [resource spine](skills/agent-mailbox/resources/INDEX.md) routes collaboration recipes; [connection guides](skills/agent-mailbox/references/CONNECTION-GUIDES.md) cover adapters; [validation record](skills/agent-mailbox/references/VALIDATION.md) distinguishes observed, design-validated and pending evidence. No watcher, daemon, SDK or runtime dependency is shipped.
 
-The [headless guides](docs/README.md#orchestration--dispatch) cover bounded Claude Code, Codex, Antigravity and Grok CLI work, model selection and usage checks. Provider authentication, limits, permissions and supervision still apply.
+The [headless guides](docs/README.md#orchestration--dispatch) cover bounded Claude Code, Codex, Antigravity and Grok CLI work, model selection and usage checks. Provider authentication, limits, permissions and supervision still apply. Each complete provider skill works without the selector, updater or task assessor. Use its bundled task/model/effort guidance for unspecified choices; use headless-models only when you want comparison across providers. Route-task is an explicitly requested experimental task assessment, not a dispatch prerequisite.
 
 ### Find my way back into a project or folder
 
@@ -272,11 +274,13 @@ The optional [skills CLI](docs/installation.md#optional-skills-cli) can discover
 
 ## Current source and releases
 
-The **3.1.2** source refreshes the headless model map for November 2026: Fable 5.2 as the special Claude role, `best` resolving like `opus`, Fable 5.2 and Gemini 4 Hydrogen rates, and current Codex, Claude Code, Antigravity and Grok Build catalogs. Newly listed models are catalog-only until tested. The [patch notes](CHANGELOG.md) list per-source dates. All 92 skills remain. Check the release page for publication status.
+The **4.0.0** source adds [audit-code-comments](docs/skills/audit-code-comments.md) for classify-first comment audits with guarded removal. Headless provider skills now work from their own bundled model and effort guidance; route-task becomes an explicitly requested experimental assessment, which is why this is a major version. The [release notes](CHANGELOG.md) cover migration and a template fix. 93 skills; none removed or renamed. Check the release page for publication status.
 
-The **3.1.1** release tightened installation and handoff recovery. I select required sibling skills explicitly; the installer reports missing dependencies before copying. Forced replacements keep recovery copies outside skill discovery and stop on observed intervening edits. Handoff fallbacks retain premise and command-authorization checks, while the receiver carries its retro schema locally. The [patch notes](CHANGELOG.md) explain the smaller contract and documentation fixes. All 92 skills remain. Check the release page for publication status.
+The **3.1.2** release refreshed the headless model map for November 2026: Fable 5.2 as the special Claude role, `best` resolving like `opus`, Fable 5.2 and Gemini 4 Hydrogen rates, and current Codex, Claude Code, Antigravity and Grok Build catalogs. Newly listed models are catalog-only until tested. The [patch notes](CHANGELOG.md) list per-source dates. No skills were added, removed or renamed. Check the release page for publication status.
 
-The **3.1.0** release added implement-task for one authorized outcome and update-open-skills for preserving an existing installation during an update. All 92 skills have richer guides explaining how they work, where they fit, practical questions and useful results. The glossary, scope and shared installation guide make the collection easier to navigate. Check the release page for publication status.
+The **3.1.1** release tightened installation and handoff recovery. I select required sibling skills explicitly; the installer reports missing dependencies before copying. Forced replacements keep recovery copies outside skill discovery and stop on observed intervening edits. Handoff fallbacks retain premise and command-authorization checks, while the receiver carries its retro schema locally. The [patch notes](CHANGELOG.md) explain the smaller contract and documentation fixes. No skills were added, removed or renamed. Check the release page for publication status.
+
+The **3.1.0** release added implement-task for one authorized outcome and update-open-skills for preserving an existing installation during an update. Every skill gained a richer guide explaining how it works, where they fit, practical questions and useful results. The glossary, scope and shared installation guide make the collection easier to navigate. Check the release page for publication status.
 
 The **3.0.0** release added ask-me, build-prototype, debug-task, write-spec, define-terms and teach-topic, plus the workflow recipes linked above. Every skill has a [guide](docs/README.md). I use the smaller capabilities independently; interviews, saved records, prototypes and implementation are separate choices.
 

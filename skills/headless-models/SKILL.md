@@ -2,8 +2,8 @@
 name: headless-models
 description: >
   Compare providers, models and effort against task quality, cost, latency and local
-  availability. Trigger on /headless-models, "which model should I use", or "update all
-  model maps". Read-only selection. Use headless-update-models to refresh the family.
+  availability. Trigger on /headless-models, "which model should I use", or
+  "compare models and effort". Read-only selection. Use headless-update-models to refresh the family.
 visibility: public
 triggers:
   - "/headless-models"
@@ -15,9 +15,9 @@ self-improvable: true
 
 # /headless-models
 
-Before every run, read [access and failure handling](references/access.md) and discover the current host state. The bundled `scripts/check-access.mjs` discovers local CLI paths without inference; a found CLI is not proof of authentication, model access or parent supervision. Missing tools produce explicit route gaps, never automatic installation, login, API fallback or configuration change.
+For advisory comparison, use dated evidence and mark execution availability unknown unless independently checked. A missing CLI does not prevent comparison. Before claiming or planning execution, read [access and failure handling](references/access.md) and inspect only the relevant target host and runtime; a found CLI is not proof of authentication, model access or supervision. Never install, log in, fall back to an API or change configuration automatically.
 
-Maintain one evidence-based model selection matrix across providers and project its guidance into the installed headless skills. Select for the requested output and budget, rather than promoting one provider or always choosing its largest model. Explicit caller choices remain authoritative.
+Read the canonical evidence-based model selection matrix across providers; headless-update-models owns its authorized maintenance and projection. Select for the requested output and budget, rather than promoting one provider or always choosing its largest model. Explicit caller choices remain authoritative.
 
 **Structured execution spec:** [`protocol.yon`](protocol.yon). Read it for the canonical rules and step sequence; this file is explanation. Update both when their contract changes and refresh the `@STAMP` date.
 
@@ -37,9 +37,9 @@ Use the task-fit matrix in [selection.md](references/selection.md). DeepSWE supp
 
 ## Gather three distinct evidence layers
 
-1. **Execution availability:** for each relevant installed harness, inspect version/help and its actual model/effort catalog using supported read-only commands. Start with `codex debug models`, `agy models`, `grok models`, and Claude help plus current model configuration documentation. Filter Codex hidden models; print only catalog identity/effort fields, never embedded instructions or credentials. Claude aliases require provider-aware resolution and account access remains unknown until independently observed. Missing CLI means unavailable locally, not an instruction to install it. Additional provider adapters must establish their own supported discovery commands.
-2. **Capabilities and price:** consult current primary provider documentation for exact versioned IDs, aliases, effort support, context/output limits, modalities, tools and billing. Track runtime, endpoint/provider and model separately. Subscription limits are not API dollar costs. Include cache, reasoning, tool, long-context and credit charges when applicable; unknown components stay unknown. Do not expose keys or inspect credential stores.
-3. **Task performance:** fetch current primary benchmark data and its methodology, recording source, date/version, exact model/effort/harness, metric, uncertainty, sample count, cost basis and latency. Use the full effort ladder rather than only each model's best row. Missing effort/version measurements stay missing, never zero or extrapolated. Benchmark evaluation cost is not a quote for the caller's workload, and pass rate is not that workload's probability of success.
+1. **Execution availability:** for an execution claim or proposed local run, inspect the relevant target runtime's version/help and model/effort catalog using supported read-only commands. Use `codex debug models`, `agy models`, `grok models`, or Claude help and model documentation as relevant; do not require unrelated provider CLIs for comparison. Filter Codex hidden models and print only catalog identity/effort fields, never embedded instructions or credentials. Claude aliases require provider-aware resolution. An unchecked or absent CLI leaves execution unknown or unavailable, not the advisory comparison blocked.
+2. **Capabilities and price:** use the dated snapshot with its freshness disposition for advisory comparison, or consult current primary provider documentation when currency decides the recommendation for exact versioned IDs, aliases, effort support, context/output limits, modalities, tools and billing. Track runtime, endpoint/provider and model separately. Subscription limits are not API dollar costs. Include cache, reasoning, tool, long-context and credit charges when applicable; unknown components stay unknown. Do not expose keys or inspect credential stores.
+3. **Task performance:** use dated primary benchmark data and its methodology for a labeled advisory comparison, or fetch current primary evidence when required for the decision, recording source, date/version, exact model/effort/harness, metric, uncertainty, sample count, cost basis and latency. Use the full effort ladder rather than only each model's best row. Missing effort/version measurements stay missing, never zero or extrapolated. Benchmark evaluation cost is not a quote for the caller's workload, and pass rate is not that workload's probability of success.
 
 Use the separate updater for bounded evidence collection and projection. The downloadable JSON and displayed board have disagreed on price; compare both and the changelog before calling any price current. Preserve conflicting values and provenance, then either reconcile with current provider pricing or mark cost unknown. Never silently select the lowest figure.
 
@@ -53,7 +53,7 @@ Recommend one setup. When useful, offer one lower-cost/lower-effort option and o
 
 For an API estimate, use the actual expected input/output/cache/reasoning/tool quantities and current applicable rates, with a range where uncertain. Label it estimated. For subscriptions, report the known quota/usage trade-off without converting benchmark dollars into included-account charges. Unknown cost cannot satisfy a hard monetary ceiling. Prefer bounded trials only when the caller authorizes the synthetic task, model, budget, deadline and supervision; never rerun an entire benchmark by default.
 
-Propose an **upgrade** when the requested output or observed failure exceeds the current setup's supported capabilities and the expected benefit justifies the additional cost/latency. Propose a **downgrade** when a cheaper feasible setup has enough evidence to meet the same acceptance criteria. Preserve an explicit user model/effort until they accept a change; never silently switch provider, billing route, credits or model. If no model was selected, choose within existing authorization and disclose the choice. Do not claim this skill can change the parent conversation's model.
+Propose an **upgrade** when the requested output or observed failure exceeds the current setup's supported capabilities and the expected benefit justifies the additional cost/latency. Propose a **downgrade** when a cheaper feasible setup has enough evidence to meet the same acceptance criteria. Preserve an explicit user model/effort until they accept a change; never silently switch provider, billing route, credits or model. If no model was selected, use the task/provider starting policy in the bundled matrix within existing authorization and disclose the choice and its uncertainty. Do not claim this skill can change the parent conversation's model.
 
 ## One source, provider-specific execution
 

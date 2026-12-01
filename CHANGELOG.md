@@ -11,7 +11,26 @@ or guard changes that neither add nor remove a skill.
 
 ---
 
-## [Unreleased]
+## [4.0.0] — 2026-12-01
+
+### Added
+
+- `audit-code-comments` classifies every code comment against the code beside it, then reports, prunes or migrates only what the chosen mode allows, with parser-guarded removal, issue and ADR drafts and an optional per-file comment ratchet.
+
+### Changed
+- Headless model freshness: runtime age alone no longer triggers a refresh; the five freshness checkers and `references/freshness.md` act on dated evidence. `docs/installation.md` documents the change.
+
+- Headless provider skills select from their bundled task/model/effort guidance without requiring the selector, updater, task assessor or unrelated provider runtimes. Explicit choices and caller restrictions remain controlling.
+- Headless-models compares providers and native rosters without requiring local command-line installations for advisory-only use. Execution availability stays separately checked.
+- Route-task is now an optional, explicitly requested experimental task assessment. Its rubric reports task requirements and planning signals; it no longer resolves model or effort bands or runs automatically before dispatch.
+
+### Fixed
+
+- The skill-library-creator manager template quotes its frontmatter placeholders, so the template parses as YAML.
+
+### Migration
+
+- Model-choice requests previously directed to route-task belong to headless-models or the selected provider skill. No skill is removed or renamed. This trigger/output boundary change is the reason for the major version.
 
 ## [3.1.2] — 2026-11-13
 
